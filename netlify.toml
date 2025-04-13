@@ -22,9 +22,3 @@ for = "/*"
 
 [images]
 remote_images = ["https://ext.same-assets.com/*"]
-
-# Force disable the Next.js plugin explicitly
-[[plugins]]
-package = "@netlify/plugin-nextjs"
-[plugins.inputs]
-disabled = true
