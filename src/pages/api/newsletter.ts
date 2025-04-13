@@ -1,4 +1,3 @@
-import type { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
 
 type NewsletterData = {
@@ -7,40 +6,33 @@ type NewsletterData = {
   consent: boolean;
 };
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse
-) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ success: false, message: 'Method not allowed' });
-  }
-
+export async function subscribeToNewsletter(formData: NewsletterData) {
   try {
-    const { email, name, consent } = req.body as NewsletterData;
+    const { email, name, consent } = formData;
 
     // Validate required fields
     if (!email || !name || !consent) {
-      return res.status(400).json({ 
+      return { 
         success: false, 
         message: 'Please provide all required fields and consent' 
-      });
+      };
     }
 
     // Create transporter
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || '587'),
-      secure: process.env.SMTP_SECURE === 'true',
+      host: import.meta.env.VITE_SMTP_HOST,
+      port: parseInt(import.meta.env.VITE_SMTP_PORT || '587'),
+      secure: import.meta.env.VITE_SMTP_SECURE === 'true',
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: import.meta.env.VITE_SMTP_USER,
+        pass: import.meta.env.VITE_SMTP_PASS,
       },
     });
 
     // Email content for admin notification
     const adminMailOptions = {
-      from: process.env.SMTP_FROM,
-      to: process.env.NEWSLETTER_EMAIL || 'frontdesk@encinitan.com',
+      from: import.meta.env.VITE_SMTP_FROM,
+      to: import.meta.env.VITE_NEWSLETTER_EMAIL || 'frontdesk@encinitan.com',
       subject: 'New Newsletter Subscription - The Encinitan',
       text: `
         New Newsletter Subscription:
@@ -61,7 +53,7 @@ export default async function handler(
 
     // Send welcome email to subscriber
     const welcomeMailOptions = {
-      from: process.env.SMTP_FROM,
+      from: import.meta.env.VITE_SMTP_FROM,
       to: email,
       subject: 'Welcome to The Encinitan Newsletter!',
       text: `
@@ -92,15 +84,15 @@ export default async function handler(
     // Here you would typically also save the subscriber to your database
     // For now, we'll just return success
 
-    return res.status(200).json({ 
+    return { 
       success: true, 
       message: 'Successfully subscribed to newsletter' 
-    });
+    };
   } catch (error) {
     console.error('Newsletter subscription error:', error);
-    return res.status(500).json({ 
+    return { 
       success: false, 
       message: 'Failed to subscribe to newsletter. Please try again later.' 
-    });
+    };
   }
 } 
