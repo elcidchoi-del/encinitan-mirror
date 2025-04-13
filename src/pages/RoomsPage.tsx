@@ -374,7 +374,13 @@ const RoomsPage: React.FC = () => {
   }, []);
 
   const scrollToRoomsGrid = () => {
-    roomsGridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Add a small offset to account for any fixed headers or navigation
+    const yOffset = -80; 
+    const element = roomsGridRef.current;
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({top: y, behavior: 'smooth'});
+    }
   };
 
   // Enhanced filter function with transitions
@@ -589,12 +595,12 @@ const RoomsPage: React.FC = () => {
       {/* Room filtering section */}
       <div id="room-categories" ref={roomsGridRef}>
         <FadeInSection className="py-16 bg-white">
-          <div className="container mx-auto px-6 max-w-7xl">
-            <h2 className="text-2xl md:text-3xl font-maison-extended mb-10 text-center uppercase text-[#678E9E]">
+          <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            <h2 className="text-2xl md:text-3xl font-maison-extended mb-6 md:mb-10 text-center uppercase text-[#678E9E]">
               Find Your Perfect Room
             </h2>
             
-            <div className="mb-6 flex justify-end">
+            <div className="mb-6 flex justify-center sm:justify-end">
               <button
                 onClick={() => setShowComparisonTable(!showComparisonTable)}
                 className="inline-flex items-center text-sm text-[#678E9E] hover:text-[#4A6D7E] transition-colors"
@@ -613,10 +619,10 @@ const RoomsPage: React.FC = () => {
               </div>
             )}
             
-            <div className="flex flex-wrap justify-center gap-3 mb-12">
+            <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 md:mb-12">
               <button 
                 onClick={() => handleCategoryChange('all')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'all' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -626,7 +632,7 @@ const RoomsPage: React.FC = () => {
               </button>
               <button 
                 onClick={() => handleCategoryChange('ocean')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'ocean' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -636,7 +642,7 @@ const RoomsPage: React.FC = () => {
               </button>
               <button 
                 onClick={() => handleCategoryChange('park')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'park' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -646,7 +652,7 @@ const RoomsPage: React.FC = () => {
               </button>
               <button 
                 onClick={() => handleCategoryChange('kitchenette')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'kitchenette' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -656,7 +662,7 @@ const RoomsPage: React.FC = () => {
               </button>
               <button 
                 onClick={() => handleCategoryChange('suite')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'suite' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -666,7 +672,7 @@ const RoomsPage: React.FC = () => {
               </button>
               <button 
                 onClick={() => handleCategoryChange('king')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'king' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -676,7 +682,7 @@ const RoomsPage: React.FC = () => {
               </button>
               <button 
                 onClick={() => handleCategoryChange('queen')}
-                className={`px-6 py-3 rounded-sm transition-colors ${
+                className={`px-3 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-sm transition-colors ${
                   activeCategory === 'queen' 
                     ? 'bg-[#678E9E] text-white' 
                     : 'bg-[#F6F3EF] text-[#31322b] hover:bg-[#E6DFD9]'
@@ -688,10 +694,10 @@ const RoomsPage: React.FC = () => {
 
             {/* Rooms grid section with transition effect */}
             <div className="bg-white">
-              <div className="container mx-auto px-6 max-w-7xl">
+              <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
                 {/* Room cards section with transition */}
                 <div 
-                  className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 
+                  className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-8 gap-y-12 sm:gap-y-16 
                   transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
                 >
                   {displayedRooms.map((room) => (
@@ -714,8 +720,8 @@ const RoomsPage: React.FC = () => {
 
                 {/* Empty state when no rooms match filter */}
                 {displayedRooms.length === 0 && !isTransitioning && (
-                  <div className="py-20 text-center">
-                    <h3 className="text-xl font-maison-extended mb-4 text-[#31322b]">No rooms match your filter</h3>
+                  <div className="py-12 sm:py-20 text-center">
+                    <h3 className="text-lg sm:text-xl font-maison-extended mb-4 text-[#31322b]">No rooms match your filter</h3>
                     <p className="text-[#31322b] mb-6">Try adjusting your filters to find available rooms</p>
                     <button
                       onClick={() => handleCategoryChange('all')}
