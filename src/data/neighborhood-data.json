@@ -1,0 +1,179 @@
+[
+  {
+    "title": "Attractions",
+    "description": "From shopping to surfing, there's lots to explore in Encinitas.",
+    "image": "/images/neighborhood/attractions.jpg",
+    "imageAlt": "Staircase down a cliff to the beach",
+    "locations": [
+      {
+        "name": "Cottonwood Creek Park",
+        "address": "95 North Vulcan Avenue\nEncinitas, CA 92024",
+        "distance": "0.3 miles away",
+        "url": "https://maps.app.goo.gl/tA1TdFRWoeRAvjcz9"
+      },
+      {
+        "name": "Downtown Encinitas",
+        "address": "Encinitas, CA 92024",
+        "distance": "0.5 miles away"
+      },
+      {
+        "name": "Moonlight State Beach",
+        "address": "386 B Street\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/ugaexc64hUoC3VqNA"
+      },
+      {
+        "name": "Self-Realization Fellowship",
+        "address": "1150 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "1.2 miles away",
+        "url": "https://maps.app.goo.gl/2pfrxGDRyNSEkbpKA"
+      },
+      {
+        "name": "Swami's Beach",
+        "address": "1298 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "1.4 miles away",
+        "url": "https://maps.app.goo.gl/QpH9ohQYfF3krZsL7"
+      },
+      {
+        "name": "San Diego Botanic Garden",
+        "address": "300 Quail Gardens Drive\nEncinitas, CA 92024",
+        "distance": "1.5 miles away",
+        "url": "https://maps.app.goo.gl/HGGLxxb6433DA6zTA"
+      }
+    ]
+  },
+  {
+    "title": "Food",
+    "description": "Hungry? Check out all the globally-inspired eats Encinitas has to offer.",
+    "image": "/images/neighborhood/food.jpg",
+    "imageAlt": "Tacos and a cocktail",
+    "imageRight": true,
+    "locations": [
+      {
+        "name": "Mr. Peabody's Bar & Grill",
+        "address": "136 Encinitas Boulevard\nEncinitas, CA 92024",
+        "distance": "0.3 miles away",
+        "url": "https://maps.app.goo.gl/sGmSJYzjLroSoWKN7"
+      },
+      {
+        "name": "Leucadia Pizzeria Encinitas",
+        "address": "315 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.4 miles away",
+        "url": "https://maps.app.goo.gl/v2Mf7EaK33m9piS88"
+      },
+      {
+        "name": "Herb & Sea",
+        "address": "131 West D Street\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/nFCgDX8zD9UDokav5"
+      },
+      {
+        "name": "The Taco Stand",
+        "address": "642 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.7 miles away",
+        "url": "https://maps.app.goo.gl/WKZN2KaqBmuybGUJ7"
+      },
+      {
+        "name": "The Roxy",
+        "address": "517 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/1kkm9pCkVPrspn6Z8"
+      },
+      {
+        "name": "Swami's Cafe",
+        "address": "1163 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "1.2 miles away",
+        "url": "https://maps.app.goo.gl/PZWDtYeaV8ocSqjC6"
+      }
+    ]
+  },
+  {
+    "title": "Encinitas Essentials",
+    "description": "Quick bites, boards, sweets, and more to fuel your journey.",
+    "image": "/images/iStock-1167289194.png",
+    "imageAlt": "Aerial view of Downtown Encinitas with traffic under landmark \"Encinitas\" sign",
+    "locations": [
+      {
+        "name": "Lazy Acres Supermarket",
+        "address": "150 Encinitas Boulevard\nEncinitas, CA 92024",
+        "distance": "0.3 miles away",
+        "url": "https://maps.app.goo.gl/xbEnjn1xcwMiChuA8"
+      },
+      {
+        "name": "McGill's Skateshop",
+        "address": "140 Encinitas Boulevard\nEncinitas, CA 92024",
+        "distance": "0.3 miles away",
+        "url": "https://maps.app.goo.gl/rkkrU5mvdTN48GhE6"
+      },
+      {
+        "name": "Hansen Surfboards",
+        "address": "1105 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "1.1 miles away",
+        "url": "https://maps.app.goo.gl/Q9xft1deGCQLAaEh8"
+      },
+      {
+        "name": "Cali Cream",
+        "address": "90 North Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.4 miles away",
+        "url": "https://maps.app.goo.gl/mabeSHm51mmxGCtb6"
+      },
+      {
+        "name": "GP Diner",
+        "address": "608 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/BQiWgUjQS7dFTTPn6"
+      },
+      {
+        "name": "The Baked Bear",
+        "address": "587 South Coast Highway 101\nSuite B\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/YDVDsfCGEshT5jvA6"
+      }
+    ]
+  },
+  {
+    "title": "Drinks",
+    "description": "Cheers! You'll love these go-to spots for coffee, tea, draft beer, craft cocktails, mocktails, and more.",
+    "image": "/images/neighborhood/drinks.jpg",
+    "imageAlt": "Close-up of espresso pouring from a coffee machine into a coffee cup",
+    "imageRight": true,
+    "locations": [
+      {
+        "name": "Better Buzz",
+        "address": "578 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/ym6nL6xTxgBSAiKZA"
+      },
+      {
+        "name": "Lofty Coffee",
+        "address": "90 North Coast Highway 101\nSuite 214\nEncinitas, CA 92024",
+        "distance": "0.4 miles away",
+        "url": "https://maps.app.goo.gl/sshDkcZRAZnSiX7C9"
+      },
+      {
+        "name": "Home 1969",
+        "address": "485 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.5 miles away",
+        "url": "https://maps.app.goo.gl/41cT2XbW77CgPeFw6"
+      },
+      {
+        "name": "Union",
+        "address": "1108 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "1 mile away",
+        "url": "https://maps.app.goo.gl/1nMzrJs8WGZJpR9v8"
+      },
+      {
+        "name": "Biergarden",
+        "address": "641 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.6 miles away",
+        "url": "https://maps.app.goo.gl/LZ5gUZSyeL8yg75S7"
+      },
+      {
+        "name": "Piña",
+        "address": "345 South Coast Highway 101\nEncinitas, CA 92024",
+        "distance": "0.4 miles away",
+        "url": "https://maps.app.goo.gl/qbyPZchrEBoA1fP57"
+      }
+    ]
+  }
+] 

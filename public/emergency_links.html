@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encinitan Emergency Room Links</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #678E9E;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .container {
+      background: #F6F3EF;
+      padding: 30px;
+      border-radius: 5px;
+    }
+    .room-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+    @media (min-width: 768px) {
+      .room-links {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .btn {
+      display: block;
+      background: #963D33;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .back-btn {
+      display: block;
+      background: #333;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Encinitan Room Links</h1>
+    <p style="text-align: center;">Use these direct links to access room pages:</p>
+    
+    <div class="room-links">
+      <a href="/room/the-enci-king/" class="btn" onclick="window.location.href='/room/the-enci-king/'; return false;">The Enci King</a>
+      
+      <a href="/room/the-enci-king-with-kitchenette/" class="btn" onclick="window.location.href='/room/the-enci-king-with-kitchenette/'; return false;">The Enci King with Kitchenette</a>
+      
+      <a href="/room/shore-thing-king/" class="btn" onclick="window.location.href='/room/shore-thing-king/'; return false;">Shore Thing King</a>
+      
+      <a href="/room/shore-thing-king-with-kitchenette/" class="btn" onclick="window.location.href='/room/shore-thing-king-with-kitchenette/'; return false;">Shore Thing King with Kitchenette</a>
+      
+      <a href="/room/shore-thing-double-queen/" class="btn" onclick="window.location.href='/room/shore-thing-double-queen/'; return false;">Shore Thing Double Queen</a>
+      
+      <a href="/room/the-enci-double-queen/" class="btn" onclick="window.location.href='/room/the-enci-double-queen/'; return false;">The Enci Double Queen</a>
+      
+      <a href="/room/the-enci-double-queen-suite-with-kitchenette/" class="btn" onclick="window.location.href='/room/the-enci-double-queen-suite-with-kitchenette/'; return false;">The Enci Double Queen Suite with Kitchenette</a>
+      
+      <a href="/room/the-enci-king-suite-with-kitchenette/" class="btn" onclick="window.location.href='/room/the-enci-king-suite-with-kitchenette/'; return false;">The Enci King Suite with Kitchenette</a>
+      
+      <a href="/room/the-enci-king-with-sofa/" class="btn" onclick="window.location.href='/room/the-enci-king-with-sofa/'; return false;">The Enci King with Sofa</a>
+      
+      <a href="/room/swamis-peak-suite/" class="btn" onclick="window.location.href='/room/swamis-peak-suite/'; return false;">Swami's Peak Suite</a>
+      
+      <a href="/room/the-handi-enci-double-queen-suite-with-kitchenette/" class="btn" onclick="window.location.href='/room/the-handi-enci-double-queen-suite-with-kitchenette/'; return false;">The Handi Enci Double Queen Suite with Kitchenette</a>
+    </div>
+    
+    <a href="/rooms-suites/" class="back-btn">Back to Rooms & Suites</a>
+  </div>
+
+  <script>
+    // Direct JavaScript function to navigate
+    function navigateToRoom(path) {
+      window.location.href = path;
+    }
+  </script>
+</body>
+</html> 
