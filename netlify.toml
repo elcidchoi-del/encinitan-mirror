@@ -3,6 +3,13 @@ command = "bun run build"
 publish = "dist"
 framework = "vite"
 
+[build.environment]
+NETLIFY_USE_YARN = "false"
+NETLIFY_USE_PNPM = "false"
+NETLIFY_USE_NPM = "false"
+NETLIFY_USE_NEXTJS = "false"
+NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
 [[redirects]]
 from = "/*"
 to = "/index.html"
@@ -15,3 +22,9 @@ for = "/*"
 
 [images]
 remote_images = ["https://ext.same-assets.com/*"]
+
+# Force disable the Next.js plugin explicitly
+[[plugins]]
+package = "@netlify/plugin-nextjs"
+[plugins.inputs]
+disabled = true
