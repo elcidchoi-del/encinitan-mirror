@@ -6,11 +6,12 @@ const ShoreThingKingPage: React.FC = () => {
   const features = [
     "King-sized bed with luxury linens",
     "Ocean-view private balcony",
-    "Lounge chair for relaxation",
+    "Premium coastal decor",
     "55-inch flat-screen TV",
     "High-speed WiFi",
     "In-room safe",
     "Work desk and chair",
+    "Panoramic ocean vistas"
   ];
 
   const amenities = [
@@ -27,29 +28,31 @@ const ShoreThingKingPage: React.FC = () => {
     <div>
       <Helmet>
         <title>Shore Thing King | The Encinitan Hotel & Suites</title>
-        <meta name="description" content="Wake up to breathtaking ocean views from your private balcony. The Shore Thing King room features a plush king-sized bed, stylish decor, and all the comforts needed for a perfect coastal retreat." />
+        <meta name="description" content="Relax, recharge, and become one with the water. This room offers ocean views, your very own balcony, and a plush bed fit for a king." />
         <meta property="og:title" content="Shore Thing King | The Encinitan Hotel & Suites" />
-        <meta property="og:description" content="Wake up to breathtaking ocean views from your private balcony. Ideal for couples looking to enjoy Encinitas' beautiful shoreline." />
-        <meta property="og:image" content="/images/shore-thing-king.jpeg" />
+        <meta property="og:description" content="Relax, recharge, and become one with the water. This room offers ocean views, your very own balcony, and a plush bed fit for a king." />
+        <meta property="og:image" content="/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_570x329_2x_00.jpg" />
         <meta property="og:url" content="https://encinitan.com/room/shore-thing-king/" />
         <link rel="canonical" href="https://encinitan.com/room/shore-thing-king/" />
       </Helmet>
 
       <HeroBanner
         title="Shore Thing King"
-        image="/images/shore-thing-king.jpeg"
+        image="/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_570x329_2x_00.jpg"
       />
 
       <RoomDetail
         title="Shore Thing King"
-        description="Wake up to breathtaking ocean views from your private balcony. The Shore Thing King room features a plush king-sized bed, stylish decor, and all the comforts needed for a perfect coastal retreat. Ideal for couples looking to enjoy Encinitas' beautiful shoreline."
+        description="Relax, recharge, and become one with the water. This room offers ocean views, your very own balcony, and a plush bed fit for a king. Perfect for those seeking the quintessential Southern California coastal experience with comfort and style."
         features={features}
         amenities={amenities}
-        image="/images/shore-thing-king.jpeg"
+        image="/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_570x329_2x_00.jpg"
         additionalImages={[
-          "/images/gallery1.jpeg",
-          "/images/good-vibes.jpeg",
-          "/images/gather-together.jpeg",
+          "/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_669x457_2x_01.jpg",
+          "/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_669x457_2x_02.jpg",
+          "/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_669x457_2x_03.jpg",
+          "/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_669x457_2x_04.jpg",
+          "/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_669x457_2x_05.jpg"
         ]}
       />
     </div>

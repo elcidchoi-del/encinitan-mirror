@@ -15,7 +15,7 @@ const rooms = [
     id: 1,
     title: 'The Enci King with Kitchenette',
     description: 'Park-side balcony views and a mini-kitchen to make the whole family feel at home … but we wouldn\'t blame you for keeping this room all to yourself.',
-    image: '/images/enci-king-kitchenette.jpeg',
+    image: '/images/rooms/01 (SK) The Enci King With Kitchenette/SK_The_Enci_King_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/the-enci-king-with-kitchenette/',
     features: ['Kitchenette', 'Park View', 'King Bed'],
     viewType: 'park' as const,
@@ -32,7 +32,7 @@ const rooms = [
     id: 2,
     title: 'The Enci King',
     description: 'Go on and scope out the park before your afternoon stroll. The Enci King comes complete with a private balcony, comfy king bed, and a lounge chair for pure relaxation.',
-    image: '/images/enci-king.jpeg',
+    image: '/images/rooms/02 (K) The Enci King/K_The_Enci_King_570x329_2x_00.jpg',
     link: '/room/the-enci-king/',
     features: ['Park View', 'King Bed', 'Lounge Chair'],
     viewType: 'park' as const,
@@ -49,7 +49,7 @@ const rooms = [
     id: 3,
     title: 'Shore Thing King with Kitchenette',
     description: 'Vacation or staycation? You decide! Your kitchenette gives you all the convenience of home — plus the ocean view balcony and deluxe bathroom you always wanted.',
-    image: '/images/shore-thing-king-kitchenette.jpeg',
+    image: '/images/rooms/03 (KSV) Shore Thing King With Kitchenette/KSV_Shore_Thing_King_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/shore-thing-king-with-kitchenette/',
     features: ['Ocean View', 'Kitchenette', 'King Bed'],
     viewType: 'ocean' as const,
@@ -66,7 +66,7 @@ const rooms = [
     id: 4,
     title: 'Shore Thing King',
     description: 'Relax, recharge, and become one with the water. This room offers ocean views, your very own balcony, and a plush bed fit for a king.',
-    image: '/images/shore-thing-king.jpeg',
+    image: '/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_570x329_2x_00.jpg',
     link: '/room/shore-thing-king/',
     features: ['Ocean View', 'King Bed', 'Premium Linens'],
     viewType: 'ocean' as const,
@@ -83,7 +83,7 @@ const rooms = [
     id: 5,
     title: 'The Enci King Suite with Kitchenette',
     description: 'Comfortably accommodates multiple guests with two TVs, a comfy sofa bed, a kitchenette, and French doors for even more peace and quiet. This room comes complete with your very own park-view balcony — perfect for morning coffee and meditation.',
-    image: '/images/enci-king-suite-kitchenette.jpeg',
+    image: '/images/rooms/05 (KS) The Enci King Suite With Kitchenette/KS_The_Enci_King_Suite_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/the-enci-king-suite-with-kitchenette/',
     features: ['Suite', 'Kitchenette', 'Park View', 'King Bed'],
     viewType: 'park' as const,
@@ -100,7 +100,7 @@ const rooms = [
     id: 6,
     title: 'The Enci King with Sofa',
     description: 'Comfortably accommodates multiple guests with two TVs, a comfy sofa bed, a kitchenette, and a park-view balcony — perfect for morning coffee and meditation.',
-    image: '/images/enci-king-sofa.jpeg',
+    image: '/images/rooms/06 (EK) The Enci King With Sofa/EK_The_Enci_King_With_Sofa_570x329_2x_00.jpg',
     link: '/room/the-enci-king-with-sofa/',
     features: ['Sofa Bed', 'Park View', 'King Bed'],
     viewType: 'park' as const,
@@ -117,7 +117,7 @@ const rooms = [
     id: 7,
     title: 'Shore Thing Double Queen',
     description: 'Need an extra bed or two? The Shore Thing Double Queen has you covered with a convertible sofa bed — not to mention the stunning ocean view from your very own balcony.',
-    image: '/images/shore-thing-double-queen.jpeg',
+    image: '/images/rooms/07 (QQV) Shore Thing Double Queen/QQV_Shore_Thing_Double_Queen_570x329_2x_00.jpg',
     link: '/room/shore-thing-double-queen/',
     features: ['Ocean View', 'Double Queen', 'Sofa Bed'],
     viewType: 'ocean' as const,
@@ -134,7 +134,7 @@ const rooms = [
     id: 8,
     title: 'The Enci Double Queen',
     description: 'Need an extra bed or two? The Enci Double Queen has you covered with a convertible sofa bed — not to mention the calming park view from your personal balcony.',
-    image: '/images/enci-double-queen.jpeg',
+    image: '/images/rooms/08 (QQ) The Enci Double Queen/QQ_The_Enci_Double_Queen_570x329_2x_00.jpg',
     link: '/room/the-enci-double-queen/',
     features: ['Park View', 'Double Queen', 'Sofa Bed'],
     viewType: 'park' as const,
@@ -151,7 +151,7 @@ const rooms = [
     id: 9,
     title: 'The Enci Double Queen Suite with Kitchenette',
     description: 'Park views, two queen beds, and a full kitchenette to give you all the comforts of home.',
-    image: '/images/enci-double-queen.jpeg',
+    image: '/images/rooms/09 (QQS) The Enci Double Queen Suite With Kitchenette/QQS_The_Enci_Double_Queen_Suite_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/the-enci-double-queen-suite-with-kitchenette/',
     features: ['Suite', 'Kitchenette', 'Park View', 'Double Queen'],
     viewType: 'park' as const,
@@ -168,7 +168,7 @@ const rooms = [
     id: 10,
     title: 'Swami\'s Peak Suite',
     description: 'Named for our famous surfing mecca, Swami\'s Peak Suite gives you the best views and vibes in all of Encinitas. Leave your baggage in the spacious California closets and soak up the sun on your sprawling balcony. Then, enjoy a relaxing bath or a revitalizing shower, because your primary bathroom has both!',
-    image: '/images/shore-thing-king.jpeg',
+    image: '/images/rooms/tmp-swami/EKV_Swamis_Peak_Suite_570x329_2x_00.jpg',
     link: '/room/swamis-peak-suite/',
     features: ['Premium Suite', 'Ocean View', 'King Bed', 'Bathtub & Shower'],
     viewType: 'ocean' as const,
@@ -185,7 +185,7 @@ const rooms = [
     id: 11,
     title: 'The Handi Enci Double Queen Suite with Kitchenette',
     description: 'Everyone can enjoy The Handi Enci Double Queen Suite with Kitchenette. Conveniently located on the first floor, this spacious room comes complete with a private balcony overlooking View Point Park.',
-    image: '/images/enci-double-queen.jpeg',
+    image: '/images/rooms/11 (QQKH) The Handi Enci Double Queen Suite With Kitchenette/QQKH_The_Handi_Enci_Double_Queen_Suite_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/the-handi-enci-double-queen-suite-with-kitchenette/',
     features: ['ADA Accessible', 'Kitchenette', 'Park View', 'Double Queen'],
     viewType: 'park' as const,
@@ -206,7 +206,7 @@ const featuredRooms = [
     id: 10,
     title: 'Swami\'s Peak Suite',
     description: 'Named for our famous surfing mecca, Swami\'s Peak Suite gives you the best views and vibes in all of Encinitas. Leave your baggage in the spacious California closets and soak up the sun on your sprawling balcony.',
-    image: '/images/swamis-peak-suite.jpg',
+    image: '/images/rooms/tmp-swami/EKV_Swamis_Peak_Suite_570x329_2x_00.jpg',
     link: '/room/swamis-peak-suite/',
     features: ['Corner Suite', 'Ocean View', 'Soaking Tub', 'Premium Amenities'],
     price: '$499'
@@ -215,7 +215,7 @@ const featuredRooms = [
     id: 3,
     title: 'Shore Thing King with Kitchenette',
     description: 'Vacation or staycation? You decide! Your kitchenette gives you all the convenience of home — plus the ocean view balcony and deluxe bathroom you always wanted.',
-    image: '/images/shore-thing-king-kitchenette.jpeg',
+    image: '/images/rooms/03 (KSV) Shore Thing King With Kitchenette/KSV_Shore_Thing_King_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/shore-thing-king-with-kitchenette/',
     features: ['Ocean View', 'Kitchenette', 'King Bed'],
     price: '$329'
@@ -224,7 +224,7 @@ const featuredRooms = [
     id: 5,
     title: 'The Enci King Suite with Kitchenette',
     description: 'Comfortably accommodates multiple guests with two TVs, a comfy sofa bed, a kitchenette, and French doors for even more peace and quiet. This room comes complete with your very own park-view balcony.',
-    image: '/images/enci-king-suite-kitchenette.jpeg',
+    image: '/images/rooms/05 (KS) The Enci King Suite With Kitchenette/KS_The_Enci_King_Suite_With_Kitchenette_570x329_2x_00.jpg',
     link: '/room/the-enci-king-suite-with-kitchenette/',
     features: ['Suite', 'Kitchenette', 'Park View'],
     price: '$369'
@@ -233,14 +233,14 @@ const featuredRooms = [
 
 // Sample 360 viewer images
 const room360Images = [
-  '/images/360/room-view-1.jpg',
-  '/images/360/room-view-2.jpg',
-  '/images/360/room-view-3.jpg',
-  '/images/360/room-view-4.jpg',
-  '/images/360/room-view-5.jpg',
-  '/images/360/room-view-6.jpg',
-  '/images/360/room-view-7.jpg',
-  '/images/360/room-view-8.jpg',
+  '/images/BW/King Ocean.jpg',
+  '/images/BW/King Suite Kitchenette.jpg',
+  '/images/BW/King Suite Kitchenette 02.jpg',
+  '/images/BW/Suite Bathroom.jpg',
+  '/images/BW/King Ocean Kitchenette.jpg',
+  '/images/BW/24260398.jpg',
+  '/images/BW/24260402.jpg',
+  '/images/BW/24260434.jpg'
 ];
 
 // Room comparison data
@@ -442,14 +442,19 @@ const RoomsPage: React.FC = () => {
             loop 
             playsInline
             className="absolute inset-0 w-full h-full object-cover scale-110"
+            poster="/images/rooms-hero.jpeg"
           >
             <source src="/videos/rooms-hero.mp4" type="video/mp4" />
-            <img 
-              src="/images/hero-rooms.jpg" 
-              alt="Luxury Rooms & Suites" 
-              className="w-full h-full object-cover"
-            />
           </video>
+          {/* Fallback image */}
+          <div 
+            className="absolute inset-0 w-full h-full bg-cover bg-center scale-110"
+            style={{ 
+              backgroundImage: 'url("/images/rooms-hero.jpeg")',
+              display: 'none'
+            }}
+            aria-hidden="true"
+          ></div>
         </div>
         
         {/* Content overlay */}
@@ -512,8 +517,54 @@ const RoomsPage: React.FC = () => {
               <p className="text-lg text-[#31322b] leading-relaxed mb-8">
                 Each room features premium bedding, sophisticated décor, and thoughtful amenities. Many offer private balconies with stunning views of the Pacific Ocean or the lush neighboring park, while select suites include fully-equipped kitchenettes for extended stays.
               </p>
-              
-              <div className="grid grid-cols-3 gap-4 mb-8">
+
+              {/* Image Grid */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <img 
+                    src="/images/BW/King Ocean.jpg" 
+                    alt="Ocean View King Room" 
+                    className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <img 
+                    src="/images/BW/King Suite Kitchenette.jpg" 
+                    alt="King Suite with Kitchenette" 
+                    className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <img 
+                    src="/images/BW/Ocean Queen.jpg" 
+                    alt="Ocean View Queen Room" 
+                    className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <img 
+                    src="/images/BW/Suite Bathroom.jpg" 
+                    alt="Luxury Suite Bathroom" 
+                    className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <img 
+                    src="/images/BW/King Park.jpg" 
+                    alt="Park View King Room" 
+                    className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <img 
+                    src="/images/BW/King Ocean Kitchenette.jpg" 
+                    alt="Ocean View King with Kitchenette" 
+                    className="object-cover w-full h-full transform hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                 <div className="text-center p-4 bg-white rounded-sm shadow-sm">
                   <div className="text-[#678E9E] mb-2">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -560,7 +611,7 @@ const RoomsPage: React.FC = () => {
             <div className="order-1 lg:order-2 relative">
               <div className="aspect-[5/6] overflow-hidden rounded-sm shadow-lg">
                 <img 
-                  src="/images/rooms-intro-luxury.jpg" 
+                  src="/images/BW/King Suite Kitchenette 02.jpg" 
                   alt="Luxury Suite Interior" 
                   className="w-full h-full object-cover"
                 />

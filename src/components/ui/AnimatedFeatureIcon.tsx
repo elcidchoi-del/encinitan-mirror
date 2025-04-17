@@ -5,20 +5,30 @@ export type FeatureIconType = 'kitchenette' | 'oceanview' | 'parkview' | 'king' 
 interface AnimatedFeatureIconProps {
   type: FeatureIconType;
   label: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  className?: string;
 }
 
 const AnimatedFeatureIcon: React.FC<AnimatedFeatureIconProps> = ({ 
   type, 
   label,
-  size = 'md' 
+  size = 'md',
+  className = ''
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   
   const sizeClasses = {
+    xs: 'w-3 h-3',
     sm: 'w-4 h-4',
     md: 'w-6 h-6',
     lg: 'w-8 h-8'
+  };
+
+  const labelSizeClasses = {
+    xs: 'text-[10px]',
+    sm: 'text-xs',
+    md: 'text-sm',
+    lg: 'text-base'
   };
   
   const getIconPath = () => {
@@ -108,7 +118,7 @@ const AnimatedFeatureIcon: React.FC<AnimatedFeatureIconProps> = ({
 
   return (
     <div 
-      className="inline-flex flex-col items-center justify-center group"
+      className={`inline-flex flex-col items-center justify-center group ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -125,7 +135,7 @@ const AnimatedFeatureIcon: React.FC<AnimatedFeatureIconProps> = ({
       >
         {getIconPath()}
       </svg>
-      <span className={`mt-1 text-xs font-medium transition-all duration-300 ${isHovered ? 'text-[#678E9E]' : 'text-[#31322b]/80'}`}>
+      <span className={`mt-1 ${labelSizeClasses[size]} font-medium transition-all duration-300 ${isHovered ? 'text-[#678E9E]' : 'text-[#31322b]/80'}`}>
         {label}
       </span>
     </div>

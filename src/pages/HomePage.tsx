@@ -242,9 +242,9 @@ const HomePage: React.FC = () => {
           </h2>
           
           {/* Improved gallery grid with better responsive behavior */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 relative z-10">
             {/* Feature image - larger spanning multiple columns */}
-            <div className="col-span-2 md:col-span-2 row-span-2 overflow-hidden rounded-sm shadow-md group">
+            <div className="col-span-2 md:col-span-2 row-span-2 overflow-hidden rounded-sm shadow-md group relative">
               <a href="/gallery" className="block h-full">
                 <div className="relative h-full">
                   <img
@@ -259,7 +259,7 @@ const HomePage: React.FC = () => {
             </div>
             
             {/* Grid images with consistent styling */}
-            <div className="overflow-hidden rounded-sm shadow-md group">
+            <div className="overflow-hidden rounded-sm shadow-md group relative">
               <a href="/gallery" className="block">
                 <div className="relative aspect-square">
                   <img
@@ -273,7 +273,7 @@ const HomePage: React.FC = () => {
               </a>
             </div>
             
-            <div className="overflow-hidden rounded-sm shadow-md group">
+            <div className="overflow-hidden rounded-sm shadow-md group relative">
               <a href="/gallery" className="block">
                 <div className="relative aspect-square">
                   <img
@@ -287,7 +287,7 @@ const HomePage: React.FC = () => {
               </a>
             </div>
             
-            <div className="overflow-hidden rounded-sm shadow-md group">
+            <div className="overflow-hidden rounded-sm shadow-md group relative">
               <a href="/gallery" className="block">
                 <div className="relative aspect-square">
                   <img
@@ -301,7 +301,7 @@ const HomePage: React.FC = () => {
               </a>
             </div>
             
-            <div className="overflow-hidden rounded-sm shadow-md group md:block">
+            <div className="overflow-hidden rounded-sm shadow-md group md:block relative">
               <a href="/gallery" className="block">
                 <div className="relative aspect-square">
                   <img
@@ -315,7 +315,7 @@ const HomePage: React.FC = () => {
               </a>
             </div>
             
-            <div className="overflow-hidden rounded-sm shadow-md group hidden md:block">
+            <div className="overflow-hidden rounded-sm shadow-md group hidden md:block relative">
               <a href="/gallery" className="block">
                 <div className="relative aspect-square">
                   <img
@@ -329,7 +329,7 @@ const HomePage: React.FC = () => {
               </a>
             </div>
             
-            <div className="overflow-hidden rounded-sm shadow-md group hidden lg:block">
+            <div className="overflow-hidden rounded-sm shadow-md group hidden lg:block relative">
               <a href="/gallery" className="block">
                 <div className="relative aspect-square">
                   <img

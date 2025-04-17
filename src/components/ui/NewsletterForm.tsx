@@ -8,62 +8,46 @@ interface NewsletterFormProps {
 const NewsletterForm: React.FC<NewsletterFormProps> = ({ darkMode = false }) => {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const [agreedToMarketing, setAgreedToMarketing] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
-
-    // Basic email validation
-    if (!email.trim()) {
-      setError('Email address is required');
-      return;
-    }
-
-    if (!name.trim()) {
-      setError('Name is required');
-      return;
-    }
-
-    if (!agreedToMarketing) {
-      setError('You must agree to receive marketing emails');
-      return;
-    }
-
-    // Form submission
     setIsSubmitting(true);
+    setError('');
+    setSuccess('');
 
     try {
-      // This would be replaced with actual API call to /api/newsletter
-      // Example:
-      // const response = await fetch('/api/newsletter', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ email, name, consent: agreedToMarketing })
-      // });
-      // 
-      // if (!response.ok) throw new Error('Failed to subscribe');
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          name,
+          consent: marketingConsent,
+        }),
+      });
 
-      // For now we'll simulate successful submission
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setEmail('');
-      setName('');
-      setAgreedToMarketing(false);
+      const data = await response.json();
 
-      // Reset success message after 5 seconds
-      setTimeout(() => {
-        setSubmitted(false);
-      }, 5000);
+      if (data.success) {
+        setSuccess(data.message || 'Successfully subscribed to newsletter!');
+        setEmail('');
+        setName('');
+        setMarketingConsent(false);
+      } else {
+        setError(data.message || 'Failed to subscribe. Please try again.');
+      }
     } catch (err) {
-      setIsSubmitting(false);
       setError('Failed to subscribe. Please try again later.');
-      console.error('Newsletter submission error:', err);
+      console.error('Newsletter subscription error:', err);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -103,118 +87,119 @@ const NewsletterForm: React.FC<NewsletterFormProps> = ({ darkMode = false }) => 
   };
 
   return (
-    <div>
-      {submitted ? (
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className={`${darkMode ? 'bg-white/10 backdrop-blur-sm' : 'bg-[#c8b094]'} p-6 rounded-md text-center`}
+    <div className="relative">
+      {/* Success message */}
+      {success && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          className="absolute inset-0 flex flex-col items-center justify-center text-center p-4 bg-[#31322b]/95 rounded-lg"
         >
-          <svg className="mx-auto w-12 h-12 mb-4 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"></path>
+          <svg
+            className="w-16 h-16 text-green-500 mb-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
           </svg>
-          <p className={`text-xl font-maison-extended mb-2 ${darkMode ? 'text-white' : 'text-[#31322b]'}`}>
-            Thank you for subscribing!
-          </p>
-          <p className={darkMode ? 'text-white/90' : 'text-[#31322b]/90'}>
-            We've added you to our newsletter list and will keep you updated with our latest offers and news.
+          <p className={`text-xl font-maison-extended mb-2 text-white`}>
+            {success}
           </p>
         </motion.div>
-      ) : (
-        <motion.form 
-          onSubmit={handleSubmit} 
-          className="space-y-5"
-          initial="hidden"
-          animate="visible"
-          variants={formVariants}
-        >
-          <motion.div variants={itemVariants}>
-            <label htmlFor="email" className={`block mb-1.5 text-sm ${darkMode ? 'text-white/90' : 'text-[#31322b]'}`}>
-              Email address
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="Your email address"
-              className={inputClasses}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </motion.div>
-
-          <motion.div variants={itemVariants}>
-            <label htmlFor="name" className={`block mb-1.5 text-sm ${darkMode ? 'text-white/90' : 'text-[#31322b]'}`}>
-              Full Name
-            </label>
-            <input
-              id="name"
-              type="text"
-              placeholder="Your full name"
-              className={inputClasses}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="space-y-3">
-            <div className="flex items-start">
-              <div className="flex items-center h-5 mt-1">
-                <input
-                  id="marketing-consent"
-                  type="checkbox"
-                  className="w-4 h-4 border border-gray-300 rounded focus:ring-1 focus:ring-white/50 focus:ring-offset-0 transition-all duration-200"
-                  checked={agreedToMarketing}
-                  onChange={(e) => setAgreedToMarketing(e.target.checked)}
-                />
-              </div>
-              <div className="ml-3">
-                <label htmlFor="marketing-consent" className={checkboxTextClasses}>
-                  I agree to receive marketing emails from The Encinitan.
-                </label>
-              </div>
-            </div>
-
-            <p className={`text-xs ${darkMode ? 'text-white/80' : 'text-gray-600'}`}>
-              By signing up, you are agreeing to our{' '}
-              <a href="/privacy-policy" className={linkClasses}>
-                Privacy Policy
-              </a>
-              .
-            </p>
-          </motion.div>
-
-          {error && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className={`${darkMode ? 'text-white bg-red-700/60 backdrop-blur-sm' : 'text-red-700 bg-red-100'} p-3 text-sm rounded-md`}
-            >
-              {error}
-            </motion.div>
-          )}
-
-          <motion.button
-            variants={itemVariants}
-            type="submit"
-            className={buttonClasses}
-            disabled={isSubmitting}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {isSubmitting ? (
-              <span className="flex items-center justify-center">
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Subscribing...
-              </span>
-            ) : 'Subscribe'}
-          </motion.button>
-        </motion.form>
       )}
+
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <div className="p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+            {error}
+          </div>
+        )}
+        
+        <motion.div variants={itemVariants}>
+          <label htmlFor="email" className={`block mb-1.5 text-sm ${darkMode ? 'text-white/90' : 'text-[#31322b]'}`}>
+            Email address
+          </label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Your email address"
+            className={inputClasses}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </motion.div>
+
+        <motion.div variants={itemVariants}>
+          <label htmlFor="name" className={`block mb-1.5 text-sm ${darkMode ? 'text-white/90' : 'text-[#31322b]'}`}>
+            Full Name
+          </label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Your full name"
+            className={inputClasses}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </motion.div>
+
+        <motion.div variants={itemVariants} className="space-y-3">
+          <div className="flex items-start">
+            <div className="flex items-center h-5 mt-1">
+              <input
+                id="marketing-consent"
+                type="checkbox"
+                className="w-4 h-4 border border-gray-300 rounded focus:ring-1 focus:ring-white/50 focus:ring-offset-0 transition-all duration-200"
+                checked={marketingConsent}
+                onChange={(e) => setMarketingConsent(e.target.checked)}
+              />
+            </div>
+            <div className="ml-3">
+              <label htmlFor="marketing-consent" className={checkboxTextClasses}>
+                I agree to receive marketing emails from The Encinitan.
+              </label>
+            </div>
+          </div>
+
+          <p className={`text-xs ${darkMode ? 'text-white/80' : 'text-gray-600'}`}>
+            By signing up, you are agreeing to our{' '}
+            <a href="/privacy-policy" className={linkClasses}>
+              Privacy Policy
+            </a>
+            .
+          </p>
+        </motion.div>
+
+        <motion.button
+          variants={itemVariants}
+          type="submit"
+          className={buttonClasses}
+          disabled={isSubmitting}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          {isSubmitting ? (
+            <span className="flex items-center justify-center">
+              <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Subscribing...
+            </span>
+          ) : 'Subscribe'}
+        </motion.button>
+      </form>
     </div>
   );
 };

@@ -149,7 +149,7 @@ const Header: React.FC = () => {
       </div>
       
       {/* Main Header - Fixed on scroll */}
-      <div className={`fixed w-full z-40 transition-all duration-300 ${isScrolled ? 'top-0' : 'top-[27px]'}`}>
+      <div className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'top-0' : 'top-[27px]'}`}>
         <header 
           ref={headerRef}
           className={`w-full transition-all duration-300 ${
@@ -484,7 +484,7 @@ const Header: React.FC = () => {
       {/* Overlay */}
       <div
         className={`fixed inset-0 bg-black transition-opacity duration-300 ${
-          isMenuOpen ? 'opacity-60 z-45' : 'opacity-0 -z-10'
+          isMenuOpen ? 'opacity-60 z-49' : 'opacity-0 -z-10'
         }`}
         onClick={() => setIsMenuOpen(false)}
         aria-hidden="true"
