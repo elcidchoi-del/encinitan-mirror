@@ -44,6 +44,7 @@ const EnciKingSuiteKitchenettePage: React.FC = () => {
 
       <HeroBanner
         title="The Enci King Suite with Kitchenette"
+        subtitle="Park View Suite with Full Kitchen Amenities"
         image="/images/rooms/05 (KS) The Enci King Suite With Kitchenette/KS_The_Enci_King_Suite_With_Kitchenette_570x329_2x_00.jpg"
       />
 

@@ -38,6 +38,7 @@ const ShoreThingKingPage: React.FC = () => {
 
       <HeroBanner
         title="Shore Thing King"
+        subtitle="Ocean View Room with Luxury Amenities"
         image="/images/rooms/04 (KV) Shore Thing King/KV_Shore_Thing_King_570x329_2x_00.jpg"
       />
 
