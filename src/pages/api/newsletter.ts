@@ -1,4 +1,4 @@
-import { NextApiRequest, NextApiResponse } from 'next';
+import { Request, Response } from 'express';
 import nodemailer from 'nodemailer';
 
 interface NewsletterRequest {
@@ -13,14 +13,14 @@ interface NewsletterResponse {
 }
 
 export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse<NewsletterResponse>
+  req: Request<any, NewsletterResponse, NewsletterRequest>,
+  res: Response<NewsletterResponse>
 ) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
   }
 
-  const { email, name, consent } = req.body as NewsletterRequest;
+  const { email, name, consent } = req.body;
 
   // Validate required fields
   if (!email || !name || !consent) {
