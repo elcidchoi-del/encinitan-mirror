@@ -35,78 +35,130 @@ html {
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Style Guide Colors as CSS Variables */
+    /* Primary Palette */
+    --color-white: 255 255 255;
+    --color-dark: 48 41 38; /* #302926 */
+    --color-blue: 95 138 159; /* #5F8A9F */
+    --color-red: 158 61 48; /* #9E3D30 */
+    --color-light-tan: 240 236 224; /* #F0ECE0 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Shadcn UI Theme Variables - Mapped to Style Guide */
+    --background: var(--color-white); /* Default background */
+    --foreground: var(--color-dark); /* Default text color */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: var(--color-white);
+    --card-foreground: var(--color-dark);
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-dark);
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --primary: var(--color-blue);
+    --primary-foreground: var(--color-light-tan);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: var(--color-light-tan);
+    --secondary-foreground: var(--color-blue);
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 240 236 224; /* Using light-tan directly for muted background */
+    --muted-foreground: 95 138 159 / 0.7; /* Using blue with some transparency */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: var(--color-blue);
+    --accent-foreground: var(--color-light-tan);
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --destructive: var(--color-red);
+    --destructive-foreground: var(--color-light-tan);
 
-    --ring: 222.2 84% 4.9%;
+    --border: var(--color-dark) / 0.1; /* Subtle border using dark */
+    --input: var(--color-dark) / 0.1; /* Subtle input border */
+    --ring: var(--color-blue); /* Focus ring color */
 
-    --radius: 0.5rem;
+    --radius: 5px; /* Default border radius from style guide */
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Define dark mode variables if needed, otherwise remove or adjust */
+    /* Example using inverted colors - adjust based on actual dark mode design */
+    --background: var(--color-dark);
+    --foreground: var(--color-light-tan);
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: var(--color-dark);
+    --card-foreground: var(--color-light-tan);
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: var(--color-dark);
+    --popover-foreground: var(--color-light-tan);
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: var(--color-light-tan);
+    --primary-foreground: var(--color-dark);
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 48 41 38 / 0.8; /* Slightly lighter dark for secondary background */
+    --secondary-foreground: var(--color-light-tan);
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 48 41 38 / 0.5;
+    --muted-foreground: 240 236 224 / 0.7;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: var(--color-light-tan);
+    --accent-foreground: var(--color-dark);
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: var(--color-red);
+    --destructive-foreground: var(--color-light-tan);
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-
-    --ring: 212.7 26.8% 83.9%;
+    --border: var(--color-light-tan) / 0.2;
+    --input: var(--color-light-tan) / 0.2;
+    --ring: var(--color-red);
   }
-}
 
-@layer base {
   * {
-    @apply border-[#e5e7eb];
+    /* Use the new border color variable */
+    @apply border-border;
   }
+
   body {
-    @apply bg-background text-foreground;
+    /* Use style guide colors and primary body font */
+    @apply bg-background text-foreground font-sans;
+    /* Keep font feature settings if desired */
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  /* Base heading styles */
+  h1 {
+    @apply font-heading text-h1 uppercase;
+    /* Apply mobile size using responsive prefix */
+    @apply sm:text-h1-mobile;
+  }
+  h2 {
+    @apply font-heading text-h2 uppercase;
+    /* Apply mobile size using responsive prefix */
+    @apply sm:text-h2-mobile;
+  }
+  h3 {
+    @apply font-heading text-h3 uppercase;
+    /* No mobile size specified for H3, so it inherits */
+  }
+  /* HXL is large, apply directly where needed */
+  /* .hxl { @apply font-heading text-hxl uppercase; } */
+
+  /* Base body text styles */
+  p, body {
+    @apply text-body;
+    /* Apply mobile size using responsive prefix */
+    @apply sm:text-body-mobile;
+  }
+
+  /* Base link styles */
+  a {
+    /* Default links use light-tan (assuming on dark background) or primary color (blue) on light? */
+    /* Style guide says #F0ECE0 (light-tan) underlined */
+    /* This might need context - assuming default links are on a darker background */
+    /* If default background is light, use text-blue */
+    @apply text-light-tan underline cursor-pointer;
+    /* On hover - style guide says no additional state for default links */
+  }
+
+  /* Remove previous base heading/paragraph styles if they conflict */
+  /* h1, h2, h3, h4, h5, h6 { @apply font-maison-extended tracking-wide; } */
+  /* p { @apply font-maison-neue leading-relaxed; } */
 }
 
 @layer components {
@@ -115,11 +167,11 @@ html {
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-maison-extended tracking-wide;
+    @apply font-heading tracking-wide;
   }
   
   p {
-    @apply font-maison-neue leading-relaxed;
+    @apply font-sans leading-relaxed;
   }
 
   /* Header animations */
@@ -179,11 +231,33 @@ html {
   .animate-scaleIn {
     animation: scaleIn 0.3s ease-out;
   }
+
+  /* Button base styles (will be refined in button component) */
+  .button {
+    @apply font-heading text-button-text uppercase;
+    /* Apply mobile size using responsive prefix */
+    @apply sm:text-button-text-mobile;
+    /* Add base padding - specific padding in component variants */
+    /* @apply py-[10px] px-[16px] sm:py-[12px] sm:px-[20px]; */
+    /* Add base border radius */
+    @apply rounded-radius-sm; /* Or rounded-radius-md if 5px is default */
+  }
+
+  /* Footer specific styles (can be applied directly or in component) */
+  .footer-link {
+     @apply font-heading text-footer-link uppercase text-light-tan;
+     @apply hover:text-red;
+  }
+  .footer-legal {
+     @apply font-sans text-footer-legal text-light-tan;
+     /* Apply mobile size using responsive prefix */
+     @apply sm:text-footer-legal-mobile;
+  }
 }
 
-/* Custom font faces */
+/* Custom font faces - Updated for style guide */
 @font-face {
-  font-family: 'Maison Neue';
+  font-family: 'Maison Neue Book';
   src: url('/fonts/MaisonNeue-Book.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -191,9 +265,91 @@ html {
 }
 
 @font-face {
-  font-family: 'Maison Extended';
+  font-family: 'Maison Neue Extended Demi';
   src: url('/fonts/MaisonNeueExtended-Demi.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+}
+
+/* TYPOGRAPHY UTILITIES */
+.text-hxl {
+  font-size: 58px;
+  line-height: 68px;
+}
+
+.text-h1 {
+  font-size: 48px;
+  line-height: 48px;
+}
+
+.text-h1-mobile {
+  font-size: 30px;
+  line-height: 35px;
+}
+
+.text-h2 {
+  font-size: 32px;
+  line-height: 32px;
+}
+
+.text-h2-mobile {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.text-h3 {
+  font-size: 26px;
+  line-height: 26px;
+}
+
+.text-body-lg {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.text-body {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-body-mobile {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+/* Button text and footer specific sizes */
+.text-button-text {
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.text-button-text-mobile {
+  font-size: 12px;
+  line-height: 12px;
+}
+
+.text-footer-link {
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.text-footer-legal {
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.text-footer-legal-mobile {
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.text-body-sm {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.5;
+}
+
+.text-caption {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.5;
 }

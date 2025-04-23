@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
   return (
     <footer className="relative">
       {/* Newsletter Section */}
-      <div className="bg-[#963d33] text-white py-12 md:py-16 relative overflow-hidden">
+      <div className="bg-red text-white py-12 md:py-16 relative overflow-hidden">
         {/* Enhanced decorative elements */}
         <div className="absolute top-0 left-0 w-24 h-24 md:w-56 md:h-56 bg-white/5 rounded-full -translate-x-1/3 -translate-y-1/3 blur-xl"></div>
         <div className="absolute bottom-0 right-0 w-32 h-32 md:w-64 md:h-64 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3 blur-xl"></div>
@@ -33,14 +33,14 @@ const Footer: React.FC = () => {
             {/* Refined decorative line above heading */}
             <div className="w-16 h-0.5 bg-white/50 mx-auto mb-5"></div>
             
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-maison-extended mb-4 text-center uppercase tracking-wide">
+            <h2 className="text-h2 font-heading mb-4 text-center uppercase tracking-wide">
               Subscribe to our Newsletter
             </h2>
-            <p className="text-center mb-8 text-sm md:text-base text-white/90 max-w-md mx-auto">
+            <p className="text-center mb-8 text-body text-white/90 max-w-md mx-auto">
               Catch your wave with our latest deals, experiences, and exclusives!
             </p>
             
-            <div className="p-6 rounded-md backdrop-blur-sm bg-white/10 border border-white/20 shadow-lg">
+            <div className="p-6 rounded-radius-sm backdrop-blur-sm bg-white/10 border border-white/20 shadow-lg">
               <NewsletterForm darkMode={true} />
             </div>
             
@@ -54,11 +54,11 @@ const Footer: React.FC = () => {
       <div className="relative">
         <div className="absolute top-0 left-0 w-full overflow-hidden leading-0 transform -translate-y-[1px]">
           <svg className="relative block w-full h-6 md:h-10" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-[#963d33]"></path>
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="fill-red"></path>
           </svg>
         </div>
         
-        <div className="bg-[#678e9e] text-white py-16 md:py-20">
+        <div className="bg-blue text-light-tan py-16 md:py-20">
           <div className="container mx-auto px-4 md:px-6">
             {/* Three column layout for desktop, stacked for mobile */}
             <motion.div 
@@ -74,15 +74,15 @@ const Footer: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <h3 className="text-sm uppercase tracking-wider mb-3 text-white/70">Visit Us</h3>
+                <h3 className="text-footer-link uppercase tracking-footer-link mb-3 text-light-tan/70">Visit Us</h3>
                 <a 
                   href="https://www.google.com/maps/place/85+Encinitas+Blvd,+Encinitas,+CA+92024" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="block hover:text-[#f6f3ef] transition-colors group"
+                  className="block hover:text-light-tan transition-colors group"
                 >
-                  <p className="mb-1 text-lg font-medium group-hover:underline">85 Encinitas Boulevard,</p>
-                  <p className="text-lg font-medium group-hover:underline">Encinitas, CA 92024</p>
+                  <p className="mb-1 text-body font-medium group-hover:underline">85 Encinitas Boulevard,</p>
+                  <p className="text-body font-medium group-hover:underline">Encinitas, CA 92024</p>
                 </a>
               </motion.div>
 
@@ -103,11 +103,11 @@ const Footer: React.FC = () => {
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <h3 className="text-sm uppercase tracking-wider mb-3 text-white/70">Contact Us</h3>
-                <p className="mb-1 text-lg font-medium">Tel. 760.942.7455</p>
+                <h3 className="text-footer-link uppercase tracking-footer-link mb-3 text-light-tan/70">Contact Us</h3>
+                <p className="mb-1 text-body font-medium">Tel. 760.942.7455</p>
                 <a
                   href="mailto:frontdesk@encinitan.com"
-                  className="text-lg font-medium hover:text-[#f6f3ef] transition-colors hover:underline"
+                  className="text-body font-medium hover:text-light-tan transition-colors hover:underline"
                 >
                   frontdesk@encinitan.com
                 </a>
@@ -115,21 +115,22 @@ const Footer: React.FC = () => {
             </motion.div>
 
             {/* Footer Links - Enhanced */}
-            <div className="border-t border-white/20 pt-10">
+            <div className="border-t border-light-tan/20 pt-10">
               <motion.div 
-                className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium"
+                className="flex flex-wrap justify-center gap-x-8 gap-y-3"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={fadeIn}
               >
-                <Link to="/about" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">About</Link>
-                <Link to="/contact" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">Contact</Link>
-                <Link to="/careers" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">Careers</Link>
-                <Link to="/privacy-policy" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">Privacy Policy</Link>
-                <Link to="/terms" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">Terms & Conditions</Link>
-                <Link to="/do-not-sell" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">Do Not Sell My Information</Link>
-                <Link to="/opt-out-preferences" className="hover:text-[#f6f3ef] transition-colors hover:underline uppercase">Opt-Out Preferences</Link>
+                {/* Updated to match style guide: 12px, uppercase, letter spacing 10% */}
+                <Link to="/about" className="footer-link">About</Link>
+                <Link to="/contact" className="footer-link">Contact</Link>
+                <Link to="/careers" className="footer-link">Careers</Link>
+                <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>
+                <Link to="/terms" className="footer-link">Terms & Conditions</Link>
+                <Link to="/do-not-sell" className="footer-link">Do Not Sell My Information</Link>
+                <Link to="/opt-out-preferences" className="footer-link">Opt-Out Preferences</Link>
               </motion.div>
 
               {/* Social Media Icons - Enhanced */}
@@ -171,13 +172,14 @@ const Footer: React.FC = () => {
 
               {/* Copyright - Enhanced */}
               <motion.div 
-                className="text-center mt-10 text-xs"
+                className="text-center mt-10"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
                 variants={fadeIn}
               >
-                <p className="text-white/80">© {new Date().getFullYear()} The Encinitan Hotel & Suites. All rights reserved.</p>
+                {/* Updated to match style guide: 10px */}
+                <p className="footer-legal">© {new Date().getFullYear()} The Encinitan Hotel & Suites. All rights reserved.</p>
               </motion.div>
             </div>
           </div>
@@ -191,7 +193,7 @@ const Footer: React.FC = () => {
             const event = new CustomEvent('openCookiePreferences');
             window.dispatchEvent(event);
           }}
-          className="bg-white text-[#678e9e] shadow-lg rounded-full p-3 hover:bg-[#f5f5f5] transition-colors"
+          className="bg-white text-blue shadow-lg rounded-full p-3 hover:bg-light-tan transition-colors"
           aria-label="Manage Cookie Consent"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}

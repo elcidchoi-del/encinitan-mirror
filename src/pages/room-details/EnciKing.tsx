@@ -5,6 +5,7 @@ import { FaBed, FaUtensils, FaWifi, FaExpand, FaTv, FaWheelchair } from 'react-i
 import { MdBalcony, MdKitchen, MdOutlineCleaningServices } from 'react-icons/md';
 import Button from '../../components/ui/Button';
 import ImageGallery from '../../components/ui/ImageGallery';
+import { Heading1, Heading2, Heading3, Body, BodyLarge } from '../../components/ui/Typography';
 
 const EnciKingPage: React.FC = () => {
   const roomSpecs = {
@@ -138,39 +139,38 @@ const EnciKingPage: React.FC = () => {
       />
 
       {/* Room Summary Bar - Improved mobile layout */}
-      <div className="bg-[#31322b] text-white py-4 md:py-6 sticky top-0 z-50">
+      <div className="bg-dark text-white py-4 md:py-6 sticky top-0 z-50">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 justify-center md:justify-start w-full md:w-auto">
               <div className="flex items-center gap-2">
-                <FaBed className="text-[#963D33] text-lg" />
+                <FaBed className="text-red text-lg" />
                 <span className="text-sm">King Bed</span>
               </div>
               <div className="flex items-center gap-2">
-                <FaExpand className="text-[#963D33] text-lg" />
+                <FaExpand className="text-red text-lg" />
                 <span className="text-sm">400 sq ft</span>
               </div>
               <div className="flex items-center gap-2">
-                <MdBalcony className="text-[#963D33] text-lg" />
+                <MdBalcony className="text-red text-lg" />
                 <span className="text-sm">Park View</span>
               </div>
             </div>
             
             <div className="flex gap-3 w-full md:w-auto">
-              <a
+              <Button 
+                variant="primary"
                 href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#"
-                className="flex-1 md:flex-none bg-[#963D33] text-white px-6 py-2.5 font-maison-extended text-sm uppercase tracking-wide hover:bg-[#7A3229] transition-colors text-center"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 BOOK NOW
-              </a>
-              <a
+              </Button>
+              <Button 
+                variant="secondary"
                 href="tel:+17609427455"
-                className="flex-1 md:flex-none border border-white text-white px-6 py-2.5 font-maison-extended text-sm uppercase tracking-wide hover:bg-white/10 transition-colors text-center"
+                className="border-white text-white hover:bg-white/10"
               >
                 CALL TO BOOK
-              </a>
+              </Button>
             </div>
           </div>
         </div>
@@ -180,31 +180,31 @@ const EnciKingPage: React.FC = () => {
       <div className="py-8 md:py-12 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-maison-extended text-center mb-4 uppercase text-[#31322b]">
+            <Heading1 className="text-center mb-4 text-dark">
               The Enci King
-            </h1>
-            <p className="text-center text-lg max-w-3xl mx-auto text-[#31322b]/80 mb-8">
+            </Heading1>
+            <Body className="text-center max-w-3xl mx-auto text-dark/80 mb-8">
               Go on and scope out the park before your afternoon stroll. The Enci King comes complete with 
               a private balcony, comfy king bed, and a lounge chair for pure relaxation.
-            </p>
+            </Body>
 
             {/* Room Specs Grid - Mobile optimized */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8 bg-[#F6F3EF] p-6 rounded-lg">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8 bg-light-tan p-6 rounded-lg">
               <div className="text-center">
-                <span className="block text-sm text-[#31322b]/60 mb-1">Room Size</span>
-                <span className="block text-lg font-medium text-[#31322b]">{roomSpecs.size}</span>
+                <span className="block text-sm text-dark/60 mb-1">Room Size</span>
+                <span className="block text-lg font-medium text-dark">{roomSpecs.size}</span>
               </div>
               <div className="text-center">
-                <span className="block text-sm text-[#31322b]/60 mb-1">Occupancy</span>
-                <span className="block text-lg font-medium text-[#31322b]">{roomSpecs.occupancy}</span>
+                <span className="block text-sm text-dark/60 mb-1">Occupancy</span>
+                <span className="block text-lg font-medium text-dark">{roomSpecs.occupancy}</span>
               </div>
               <div className="text-center">
-                <span className="block text-sm text-[#31322b]/60 mb-1">Bed Type</span>
-                <span className="block text-lg font-medium text-[#31322b]">{roomSpecs.bed}</span>
+                <span className="block text-sm text-dark/60 mb-1">Bed Type</span>
+                <span className="block text-lg font-medium text-dark">{roomSpecs.bed}</span>
               </div>
               <div className="text-center">
-                <span className="block text-sm text-[#31322b]/60 mb-1">View</span>
-                <span className="block text-lg font-medium text-[#31322b]">{roomSpecs.view}</span>
+                <span className="block text-sm text-dark/60 mb-1">View</span>
+                <span className="block text-lg font-medium text-dark">{roomSpecs.view}</span>
               </div>
             </div>
           </div>
@@ -212,11 +212,11 @@ const EnciKingPage: React.FC = () => {
       </div>
 
       {/* Image Gallery - Mobile optimized */}
-      <section className="py-8 md:py-12 bg-[#F6F3EF]">
+      <section className="py-8 md:py-12 bg-light-tan">
         <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-maison-extended mb-6 text-center uppercase text-[#31322b]">
+          <Heading2 className="mb-6 text-center text-dark">
             Room Gallery
-          </h2>
+          </Heading2>
           <div className="max-w-5xl mx-auto">
             <ImageGallery images={roomImages} className="rounded-lg overflow-hidden" />
           </div>
@@ -227,17 +227,17 @@ const EnciKingPage: React.FC = () => {
       <section className="py-8 md:py-12 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-maison-extended mb-8 text-center uppercase text-[#31322b]">
+            <Heading2 className="mb-8 text-center text-dark">
               Features & Amenities
-            </h2>
+            </Heading2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
               <div>
-                <h3 className="text-lg font-maison-extended mb-4 text-[#31322b]">Room Features</h3>
+                <Heading3 className="mb-4 text-dark">Room Features</Heading3>
                 <ul className="grid grid-cols-1 gap-3">
                   {features.map((feature, index) => (
-                    <li key={index} className="flex items-center gap-3 text-[#31322b]/80">
-                      <svg className="w-5 h-5 text-[#963D33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={index} className="flex items-center gap-3 text-dark/80">
+                      <svg className="w-5 h-5 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                       </svg>
                       {feature}
@@ -247,11 +247,11 @@ const EnciKingPage: React.FC = () => {
               </div>
               
               <div>
-                <h3 className="text-lg font-maison-extended mb-4 text-[#31322b]">Room Amenities</h3>
+                <Heading3 className="mb-4 text-dark">Room Amenities</Heading3>
                 <ul className="grid grid-cols-1 gap-3">
                   {amenities.map((amenity, index) => (
-                    <li key={index} className="flex items-center gap-3 text-[#31322b]/80">
-                      <svg className="w-5 h-5 text-[#963D33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <li key={index} className="flex items-center gap-3 text-dark/80">
+                      <svg className="w-5 h-5 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                       </svg>
                       {amenity}
@@ -265,16 +265,16 @@ const EnciKingPage: React.FC = () => {
       </section>
 
       {/* Hotel Amenities - Collapsible on mobile */}
-      <section className="py-8 md:py-12 bg-[#F6F3EF]">
+      <section className="py-8 md:py-12 bg-light-tan">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-maison-extended mb-8 text-center uppercase text-[#31322b]">
+            <Heading2 className="mb-8 text-center text-dark">
               Hotel Amenities
-            </h2>
+            </Heading2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {hotelAmenities.map((amenity, index) => (
-                <div key={index} className="flex items-center gap-3 text-[#31322b]/80">
-                  <svg className="w-5 h-5 flex-shrink-0 text-[#963D33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div key={index} className="flex items-center gap-3 text-dark/80">
+                  <svg className="w-5 h-5 flex-shrink-0 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                   </svg>
                   <span>{amenity}</span>
@@ -286,30 +286,29 @@ const EnciKingPage: React.FC = () => {
       </section>
 
       {/* Book Now CTA - Mobile optimized */}
-      <section className="py-12 md:py-16 bg-[#31322b] text-white">
+      <section className="py-12 md:py-16 bg-dark text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-maison-extended mb-4">
+            <Heading2 className="mb-4 text-light-tan">
               Ready to Book Your Stay?
-            </h2>
-            <p className="text-lg mb-8 opacity-90">
+            </Heading2>
+            <BodyLarge className="mb-8 opacity-90 text-light-tan">
               Experience the perfect blend of comfort and style in our Enci King room.
-            </p>
+            </BodyLarge>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
+              <Button 
+                variant="primary"
                 href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#"
-                className="bg-[#963D33] text-white px-8 py-3 font-maison-extended text-sm uppercase tracking-wide hover:bg-[#7A3229] transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 BOOK NOW
-              </a>
-              <a
+              </Button>
+              <Button 
+                variant="secondary"
                 href="tel:+17609427455"
-                className="border border-white text-white px-8 py-3 font-maison-extended text-sm uppercase tracking-wide hover:bg-white/10 transition-colors"
+                className="border-white text-white hover:bg-white/10"
               >
                 CALL TO BOOK
-              </a>
+              </Button>
             </div>
           </div>
         </div>

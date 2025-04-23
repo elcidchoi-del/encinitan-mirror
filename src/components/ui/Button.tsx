@@ -25,15 +25,27 @@ const Button: React.FC<ButtonProps> = ({
   disabled = false,
 }) => {
   // Base styles that apply to all buttons
-  const baseClasses = 'inline-block text-center font-maison-extended transition-all duration-300 uppercase tracking-wide';
+  // Updated based on style guide:
+  // - Font: Maison Neue Extended Demi, 14px, UPPERCASE, Letter Spacing: 10%
+  // - Border Radius: 2px or 5px (using 2px as specified in style guide)
+  // - Padding consistent with style guide (16-24px horizontal, 10-16px vertical)
+  const baseClasses = 'inline-block text-center font-heading text-button-text uppercase tracking-button py-3 px-6 rounded-radius-sm transition-all duration-300';
 
   // Width styles based on the full prop
   const widthClasses = full ? 'w-full' : '';
 
-  // Variant-specific styles
+  // Updated variant-specific styles based on style guide:
+  // Primary Button:
+  // - Background: #5F8A9F (blue)
+  // - Text: #F0ECE0 (light-tan)
+  // - Hover: Background #9E3D30 (red), Text #F0ECE0 (light-tan)
+  // Secondary Button:
+  // - Background: #F0ECE0 (light-tan)
+  // - Text: #5F8A9F (blue)
+  // - Hover: Background #302926 (dark), Text #F0ECE0 (light-tan)
   const variantClasses = {
-    primary: 'bg-[#963d33] text-white hover:bg-[#963d33]/90 shadow-sm hover:shadow',
-    secondary: 'border border-[#678e9e] text-[#678e9e] hover:bg-[#678e9e]/5 shadow-sm hover:shadow',
+    primary: 'bg-blue text-light-tan hover:bg-red',
+    secondary: 'bg-light-tan text-blue hover:bg-dark hover:text-light-tan',
   };
 
   // Disabled styles

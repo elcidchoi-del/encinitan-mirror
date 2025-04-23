@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import HeroBanner from '../components/ui/HeroBanner';
 import Section from '../components/ui/Section';
 import Button from '../components/ui/Button';
+import { Heading1, Heading2, BodyLarge, Body } from '../components/ui/Typography';
 
 const HomePage: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -93,7 +94,7 @@ const HomePage: React.FC = () => {
       </div>
 
       {/* Silhouette Intro Section - adjusted spacing to match original */}
-      <div className="py-[60px] md:py-[80px] bg-[#F6F3EF]">
+      <div className="py-[60px] md:py-[80px] bg-light-tan">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div className="md:w-1/2 flex justify-center md:justify-end">
@@ -107,22 +108,17 @@ const HomePage: React.FC = () => {
               />
             </div>
             <div className="md:w-1/2">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-maison-extended mb-6 uppercase text-[#31322B]">
+              <Heading2 className="mb-6 text-dark">
                 Catch Your Wave
-              </h2>
-              <p className="mb-8 text-lg leading-relaxed text-[#31322B]">
+              </Heading2>
+              <BodyLarge className="mb-8 text-dark">
                 From unmatched hospitality to jaw-dropping views of Moonlight Beach, The Encinitan makes your California
                 dream a reality. Whether you want to Hang 10, relax, or live like a local, you'll always feel at home when
                 you crash with us.
-              </p>
-              <a
-                href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#"
-                className="inline-block bg-[#963D33] text-white px-8 py-4 font-maison-extended uppercase tracking-wide text-sm md:text-base hover:bg-[#8A372F] transition-colors duration-250 shadow-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              </BodyLarge>
+              <Button variant="primary" href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#">
                 BOOK NOW
-              </a>
+              </Button>
             </div>
           </div>
         </div>
@@ -145,17 +141,14 @@ const HomePage: React.FC = () => {
               </div>
             </div>
             <div className="lg:w-1/2">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-maison-extended mb-6 uppercase tracking-wide text-[#678E9E]">
+              <Heading2 className="mb-6 text-blue">
                 Relax. Renew. Explore.
-              </h2>
-              <div className="prose prose-lg max-w-none font-maison-neue leading-relaxed text-[#31322B]">
-                <p className="mb-8 text-lg">Catch your wave, soak up the sun, and explore all the local gems.</p>
-                <a
-                  href="/rooms-suites"
-                  className="inline-block border border-[#31322B] text-[#31322B] px-8 py-4 font-maison-extended text-sm uppercase tracking-wide hover:bg-[#31322B]/5 transition-colors duration-250"
-                >
+              </Heading2>
+              <div className="prose prose-lg max-w-none text-dark">
+                <BodyLarge className="mb-8">Catch your wave, soak up the sun, and explore all the local gems.</BodyLarge>
+                <Button variant="secondary" href="/rooms-suites">
                   ROOMS & SUITES
-                </a>
+                </Button>
               </div>
             </div>
           </div>
@@ -163,7 +156,7 @@ const HomePage: React.FC = () => {
       </div>
 
       {/* Gather Together Section - exact spacing and reversed layout */}
-      <div className="py-[60px] md:py-[80px] bg-[#F6F3EF]">
+      <div className="py-[60px] md:py-[80px] bg-light-tan">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row-reverse gap-10 md:gap-16 items-center">
             <div className="lg:w-1/2">
@@ -179,17 +172,14 @@ const HomePage: React.FC = () => {
               </div>
             </div>
             <div className="lg:w-1/2">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-maison-extended mb-6 uppercase tracking-wide text-[#678E9E]">
+              <Heading2 className="mb-6 text-blue">
                 Gather Together
-              </h2>
-              <div className="prose prose-lg max-w-none font-maison-neue leading-relaxed text-[#31322B]">
-                <p className="mb-8 text-lg">Celebrate and collaborate in style.</p>
-                <a
-                  href="/group-accommodations"
-                  className="inline-block border border-[#31322B] text-[#31322B] px-8 py-4 font-maison-extended text-sm uppercase tracking-wide hover:bg-[#31322B]/5 transition-colors duration-250"
-                >
+              </Heading2>
+              <div className="prose prose-lg max-w-none text-dark">
+                <BodyLarge className="mb-8">Celebrate and collaborate in style.</BodyLarge>
+                <Button variant="secondary" href="/group-accommodations">
                   GROUP ACCOMMODATIONS
-                </a>
+                </Button>
               </div>
             </div>
           </div>
@@ -213,21 +203,18 @@ const HomePage: React.FC = () => {
               </div>
             </div>
             <div className="lg:w-1/2">
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-maison-extended mb-6 uppercase tracking-wide text-[#678E9E]">
+              <Heading2 className="mb-6 text-blue">
                 Good Vibrations. Great Vibes.
-              </h2>
-              <div className="prose prose-lg max-w-none font-maison-neue leading-relaxed text-[#31322B]">
-                <p className="mb-8 text-lg">
+              </Heading2>
+              <div className="prose prose-lg max-w-none text-dark">
+                <BodyLarge className="mb-8">
                   Contemplate. Meditate. Levitate. Whether it's surfing at Moonlight Beach or an oceanfront yoga session,
                   The Encinitan invites you to become one with the water. Before you check in, check out all the
                   different ways you can disconnect and reconnect.
-                </p>
-                <a
-                  href="/neighborhood"
-                  className="inline-block border border-[#31322B] text-[#31322B] px-8 py-4 font-maison-extended text-sm uppercase tracking-wide hover:bg-[#31322B]/5 transition-colors duration-250"
-                >
+                </BodyLarge>
+                <Button variant="secondary" href="/neighborhood">
                   NEIGHBORHOOD
-                </a>
+                </Button>
               </div>
             </div>
           </div>
@@ -235,11 +222,11 @@ const HomePage: React.FC = () => {
       </div>
 
       {/* Gallery Preview Section - modernized with improved responsive layout */}
-      <div className="py-[60px] md:py-[80px] bg-[#E6DFD9]">
+      <div className="py-[60px] md:py-[80px] bg-light-tan">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl md:text-4xl font-maison-extended mb-10 text-center uppercase text-[#678E9E]">
+          <Heading2 className="mb-10 text-center text-blue">
             Gallery
-          </h2>
+          </Heading2>
           
           {/* Improved gallery grid with better responsive behavior */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 relative z-10">
@@ -345,12 +332,9 @@ const HomePage: React.FC = () => {
           </div>
           
           <div className="text-center mt-10">
-            <a
-              href="/gallery"
-              className="inline-block border border-[#31322B] text-[#31322B] px-8 py-4 font-maison-extended text-sm uppercase tracking-wide hover:bg-[#31322B]/5 transition-colors duration-250"
-            >
+            <Button variant="secondary" href="/gallery">
               VIEW GALLERY
-            </a>
+            </Button>
           </div>
         </div>
       </div>

@@ -15,6 +15,7 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsConditionsPage from './pages/TermsConditionsPage';
 import DoNotSellPage from './pages/DoNotSellPage';
 import OptOutPreferencesPage from './pages/OptOutPreferencesPage';
+import StyleGuideGallery from './pages/StyleGuideGallery';
 
 // Room detail pages
 import EnciKingKitchenettePage from './pages/room-details/EnciKingKitchenette';
@@ -129,6 +130,10 @@ function App() {
         {/* Careers routes */}
         <Route path="/careers" element={<Layout><Careers /></Layout>} />
         <Route path="/careers/" element={<Layout><Careers /></Layout>} />
+
+        {/* Style Guide route */}
+        <Route path="/style-guide" element={<Layout><StyleGuideGallery /></Layout>} />
+        <Route path="/style-guide/" element={<Layout><StyleGuideGallery /></Layout>} />
 
         {/* 404 route */}
         <Route path="*" element={<Layout><NotFoundPage /></Layout>} />
