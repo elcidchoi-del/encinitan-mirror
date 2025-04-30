@@ -109,7 +109,7 @@ const Header: React.FC = () => {
       }`}>
         <div className="container mx-auto flex justify-between items-center">
           <div className="flex items-center space-x-4 text-xs">
-            <a href="https://goo.gl/maps/XYZ123" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-white/80 transition-colors">
+            <a href="https://goo.gl/maps/XYZ123" target="_blank" rel="noopener noreferrer" className="flex items-center hover:text-white/80 transition-colors no-underline">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -118,13 +118,13 @@ const Header: React.FC = () => {
             </a>
           </div>
           <div className="flex items-center space-x-6 text-xs">
-            <a href="tel:+17609427455" className="flex items-center hover:text-white/80 transition-colors">
+            <a href="tel:+17609427455" className="flex items-center hover:text-white/80 transition-colors no-underline">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
               760.942.7455
             </a>
-            <a href="mailto:frontdesk@encinitan.com" className="flex items-center hover:text-white/80 transition-colors">
+            <a href="mailto:frontdesk@encinitan.com" className="flex items-center hover:text-white/80 transition-colors no-underline">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
@@ -136,7 +136,7 @@ const Header: React.FC = () => {
               href="https://forecast7.com/en/33d04n117d29/encinitas/?unit=us"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center hover:text-white/80 transition-colors"
+              className="flex items-center hover:text-white/80 transition-colors no-underline"
               aria-label="Current weather in Encinitas"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -160,75 +160,79 @@ const Header: React.FC = () => {
         >
           <div className="container mx-auto">
             {/* Fixed Desktop Header with Centered Logo */}
-            <div className="hidden md:block px-6">
-              <div className="grid grid-cols-3 items-center">
-                {/* Left Navigation */}
-                <div className="flex justify-start">
-                  <nav className="flex items-center">
-                    <div className="flex items-center space-x-8">
-                      <a
-                        href="/rooms-suites"
-                        className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300"
-                      >
-                        ROOMS
-                      </a>
-                      <a
-                        href="/group-accommodations"
-                        className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300"
-                      >
-                        GROUPS
-                      </a>
-                      {['NEIGHBORHOOD', 'GALLERY'].map((item, index) => (
-                        <a
-                          key={index}
-                          href={`/${item.toLowerCase()}`}
-                          className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300"
-                        >
-                          {item}
-                        </a>
-                      ))}
-                    </div>
-                  </nav>
-                </div>
+            <div className="hidden md:flex md:justify-between md:items-center px-4 lg:px-6">
+              {/* Left Navigation */}
+              <div className="flex-1 flex justify-start">
+                <nav className="flex items-center">
+                  <div className="flex items-center space-x-8">
+                    <a
+                      href="/rooms-suites"
+                      className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300 no-underline"
+                    >
+                      ROOMS
+                    </a>
+                    <a
+                      href="/group-accommodations"
+                      className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300 no-underline"
+                    >
+                      GROUPS
+                    </a>
+                    <a
+                      href="/neighborhood"
+                      className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300 no-underline"
+                    >
+                      NEIGHBORHOOD
+                    </a>
+                    <a
+                      href="/gallery"
+                      className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300 no-underline"
+                    >
+                      GALLERY
+                    </a>
+                  </div>
+                </nav>
+              </div>
 
-                {/* Centered Logo */}
-                <div className="flex justify-center">
-                  <a 
-                    href="/" 
-                    className={`block transition-all duration-300 ${isScrolled ? 'scale-90' : ''}`}
-                  >
-                    <img
-                      src="/images/logos/Encinitan_Wordmark_RGB_Reverse-1.svg"
-                      alt="The Encinitan"
-                      className="h-11 w-auto"
-                    />
-                  </a>
-                </div>
+              {/* Centered Logo */}
+              <div className="flex-shrink-0 flex justify-center mx-4">
+                <a 
+                  href="/" 
+                  className={`block transition-all duration-300 ${isScrolled ? 'scale-90' : ''}`}
+                >
+                  <img
+                    src="/images/logos/Encinitan_Wordmark_RGB_Reverse-1.svg"
+                    alt="The Encinitan"
+                    className="h-11 w-auto"
+                  />
+                </a>
+              </div>
 
-                {/* Right Navigation */}
-                <div className="flex justify-end">
-                  <nav className="flex items-center">
-                    <div className="flex items-center space-x-8">
-                      {['ABOUT', 'CONTACT'].map((item, index) => (
-                        <a
-                          key={index}
-                          href={`/${item.toLowerCase()}`}
-                          className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300"
-                        >
-                          {item}
-                        </a>
-                      ))}
-                      <a
-                        href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251"
-                        className="bg-encinitan-rust text-white px-5 py-2 text-sm tracking-wide hover:bg-encinitan-rust/90 transition-colors duration-300"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        BOOK NOW
-                      </a>
-                    </div>
-                  </nav>
-                </div>
+              {/* Right Navigation */}
+              <div className="flex-1 flex justify-end">
+                <nav className="flex items-center">
+                  <div className="flex items-center space-x-8">
+                    <a
+                      href="/about"
+                      className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300 no-underline"
+                    >
+                      ABOUT
+                    </a>
+                    <a
+                      href="/contact"
+                      className="text-white text-sm tracking-wider hover:text-white/80 transition-colors duration-300 no-underline"
+                    >
+                      CONTACT
+                    </a>
+                    <a
+                      href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251"
+                      className="bg-encinitan-rust text-white px-5 py-2 text-sm tracking-wide hover:bg-encinitan-rust/90 transition-colors duration-300 no-underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      BOOK NOW
+                    </a>
+                  </div>
+                </nav>
               </div>
             </div>
 
@@ -326,7 +330,7 @@ const Header: React.FC = () => {
           <nav className="w-full border-b border-white/20 pb-6" aria-label="Main navigation">
             <a
               href="/rooms-suites"
-              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation"
+              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation no-underline"
               onClick={() => setIsMenuOpen(false)}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -337,7 +341,7 @@ const Header: React.FC = () => {
 
             <a
               href="/group-accommodations"
-              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation"
+              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation no-underline"
               onClick={() => setIsMenuOpen(false)}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -348,7 +352,7 @@ const Header: React.FC = () => {
 
             <a
               href="/gallery"
-              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation"
+              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation no-underline"
               onClick={() => setIsMenuOpen(false)}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -359,7 +363,7 @@ const Header: React.FC = () => {
             
             <a
               href="/neighborhood"
-              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation"
+              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation no-underline"
               onClick={() => setIsMenuOpen(false)}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -371,7 +375,7 @@ const Header: React.FC = () => {
             
             <a
               href="/about"
-              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation"
+              className="flex items-center py-4 text-lg font-maison-extended text-white hover:text-[#f6f3ef] hover:translate-x-1 transition-all touch-manipulation no-underline"
               onClick={() => setIsMenuOpen(false)}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -393,7 +397,7 @@ const Header: React.FC = () => {
                 href="https://goo.gl/maps/XYZ123" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="flex items-start hover:text-[#f6f3ef] transition-colors group touch-manipulation"
+                className="flex items-start hover:text-[#f6f3ef] transition-colors group touch-manipulation no-underline"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 mt-0.5 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -403,7 +407,7 @@ const Header: React.FC = () => {
               </a>
               <a 
                 href="tel:+17609427455" 
-                className="flex items-center hover:text-[#f6f3ef] transition-colors group touch-manipulation"
+                className="flex items-center hover:text-[#f6f3ef] transition-colors group touch-manipulation no-underline"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -412,7 +416,7 @@ const Header: React.FC = () => {
               </a>
               <a
                 href="mailto:frontdesk@encinitan.com"
-                className="flex items-center hover:text-[#f6f3ef] transition-colors group touch-manipulation"
+                className="flex items-center hover:text-[#f6f3ef] transition-colors group touch-manipulation no-underline"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -423,7 +427,7 @@ const Header: React.FC = () => {
               {/* Book Now Button for Mobile */}
               <a
                 href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#"
-                className="mt-2 w-full bg-encinitan-rust text-white px-4 py-3 text-center text-sm font-maison-extended uppercase tracking-wide hover:bg-encinitan-rust/90 hover:shadow-lg transition-all duration-250 shadow-sm rounded-sm flex justify-center items-center"
+                className="mt-2 w-full bg-encinitan-rust text-white px-4 py-3 text-center text-sm font-maison-extended uppercase tracking-wide hover:bg-encinitan-rust/90 hover:shadow-lg transition-all duration-250 shadow-sm rounded-sm flex justify-center items-center no-underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -438,13 +442,13 @@ const Header: React.FC = () => {
           {/* Footer Links */}
           <div className="mt-auto text-white text-xs">
             <div className="flex flex-wrap gap-x-4 gap-y-2.5 mb-4">
-              <a href="/about" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>ABOUT</a>
-              <a href="/contact" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>CONTACT</a>
-              <a href="/careers" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>CAREERS</a>
-              <a href="/privacy-policy" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>PRIVACY POLICY</a>
-              <a href="/terms-conditions" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>TERMS & CONDITIONS</a>
-              <a href="/do-not-sell-my-personal-information" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>DO NOT SELL MY PERSONAL INFORMATION</a>
-              <a href="/opt-out-preferences" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation" onClick={() => setIsMenuOpen(false)}>OPT-OUT PREFERENCES</a>
+              <a href="/about" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>ABOUT</a>
+              <a href="/contact" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>CONTACT</a>
+              <a href="/careers" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>CAREERS</a>
+              <a href="/privacy-policy" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>PRIVACY POLICY</a>
+              <a href="/terms-conditions" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>TERMS & CONDITIONS</a>
+              <a href="/do-not-sell-my-personal-information" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>DO NOT SELL MY PERSONAL INFORMATION</a>
+              <a href="/opt-out-preferences" className="hover:text-[#f6f3ef] hover:underline transition-colors touch-manipulation no-underline" onClick={() => setIsMenuOpen(false)}>OPT-OUT PREFERENCES</a>
             </div>
 
             {/* Social Media Icons */}
@@ -453,7 +457,7 @@ const Header: React.FC = () => {
                 href="https://www.facebook.com/Encinitan/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white rounded-full p-2 mx-1.5 hover:bg-[#f5f5f5] transition-all hover:scale-110 hover:shadow-md"
+                className="bg-white rounded-full p-2 mx-1.5 hover:bg-[#f5f5f5] transition-all hover:scale-110 hover:shadow-md no-underline"
                 aria-label="Facebook"
               >
                 <img src="/images/social/facebook.svg" alt="" className="h-3.5 w-3.5" />
@@ -462,7 +466,7 @@ const Header: React.FC = () => {
                 href="https://www.instagram.com/encinitan/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white rounded-full p-2 mx-1.5 hover:bg-[#f5f5f5] transition-all hover:scale-110 hover:shadow-md"
+                className="bg-white rounded-full p-2 mx-1.5 hover:bg-[#f5f5f5] transition-all hover:scale-110 hover:shadow-md no-underline"
                 aria-label="Instagram"
               >
                 <img src="/images/social/instagram.svg" alt="" className="h-3.5 w-3.5" />
@@ -471,7 +475,7 @@ const Header: React.FC = () => {
                 href="https://twitter.com/theencinitan"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white rounded-full p-2 mx-1.5 hover:bg-[#f5f5f5] transition-all hover:scale-110 hover:shadow-md"
+                className="bg-white rounded-full p-2 mx-1.5 hover:bg-[#f5f5f5] transition-all hover:scale-110 hover:shadow-md no-underline"
                 aria-label="Twitter"
               >
                 <img src="/images/social/twitter.svg" alt="" className="h-3.5 w-3.5" />

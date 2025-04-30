@@ -42,6 +42,11 @@ html {
     --color-blue: 95 138 159; /* #5F8A9F */
     --color-red: 158 61 48; /* #9E3D30 */
     --color-light-tan: 240 236 224; /* #F0ECE0 */
+    
+    /* Legacy colors - keep for compatibility */
+    --color-encinitan-blue: 95 138 159; /* Same as --color-blue */
+    --color-encinitan-dark: 48 41 38; /* Same as --color-dark */
+    --color-encinitan-rust: 158 61 48; /* Same as --color-red */
 
     /* Shadcn UI Theme Variables - Mapped to Style Guide */
     --background: var(--color-white); /* Default background */
@@ -252,6 +257,37 @@ html {
      @apply font-sans text-footer-legal text-light-tan;
      /* Apply mobile size using responsive prefix */
      @apply sm:text-footer-legal-mobile;
+  }
+
+  /* Header specific styles */
+  header a, 
+  .mobile-menu a {
+    @apply no-underline;
+  }
+  
+  /* Legacy color utility classes */
+  .bg-encinitan-blue {
+    background-color: rgb(var(--color-encinitan-blue));
+  }
+  
+  .bg-encinitan-dark {
+    background-color: rgb(var(--color-encinitan-dark));
+  }
+  
+  .bg-encinitan-rust {
+    background-color: rgb(var(--color-encinitan-rust));
+  }
+  
+  .text-encinitan-blue {
+    color: rgb(var(--color-encinitan-blue));
+  }
+  
+  .text-encinitan-dark {
+    color: rgb(var(--color-encinitan-dark));
+  }
+  
+  .text-encinitan-rust {
+    color: rgb(var(--color-encinitan-rust));
   }
 }
 
