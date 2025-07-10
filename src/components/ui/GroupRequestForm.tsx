@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
 const GroupRequestForm = () => {
   const [formData, setFormData] = useState({
@@ -64,8 +64,8 @@ const GroupRequestForm = () => {
     }, 5000);
   };
 
-  // Animation variants
-  const formAnimation = {
+  // Animation variants with proper TypeScript types
+  const formAnimation: Variants = {
     hidden: { opacity: 0 },
     visible: { 
       opacity: 1,
@@ -73,7 +73,7 @@ const GroupRequestForm = () => {
     }
   };
 
-  const itemAnimation = {
+  const itemAnimation: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: { 
       opacity: 1, 

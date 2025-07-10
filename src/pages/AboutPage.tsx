@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useAnimation } from 'framer-motion';
+import { motion, useAnimation, Variants } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
 // Logo component with proper aspect ratio
@@ -34,8 +34,8 @@ const AboutPage: React.FC = () => {
     }
   }, [controls, inView]);
 
-  // Animation variants
-  const fadeInUp = {
+  // Animation variants with proper TypeScript types
+  const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 60 },
     visible: { 
       opacity: 1, 
@@ -44,7 +44,7 @@ const AboutPage: React.FC = () => {
     }
   };
 
-  const staggerChildren = {
+  const staggerChildren: Variants = {
     visible: {
       transition: {
         staggerChildren: 0.2
@@ -52,7 +52,7 @@ const AboutPage: React.FC = () => {
     }
   };
 
-  const scaleIn = {
+  const scaleIn: Variants = {
     hidden: { opacity: 0, scale: 0.8 },
     visible: { 
       opacity: 1, 
@@ -61,7 +61,7 @@ const AboutPage: React.FC = () => {
     }
   };
 
-  const slideIn = {
+  const slideIn: Variants = {
     hidden: { opacity: 0, x: -60 },
     visible: { 
       opacity: 1, 
