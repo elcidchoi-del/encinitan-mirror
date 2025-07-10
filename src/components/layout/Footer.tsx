@@ -145,28 +145,10 @@ const Footer: React.FC = () => {
                   href="https://www.facebook.com/Encinitan/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/90 rounded-full p-2.5 mx-2 hover:bg-white transition-colors hover:scale-110 transform duration-200 shadow-sm"
+                  className="bg-white/90 rounded-full p-2.5 hover:bg-white transition-colors hover:scale-110 transform duration-200 shadow-sm"
                   aria-label="Facebook"
                 >
                   <img src="/images/social/facebook.svg" alt="" className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/encinitan/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white/90 rounded-full p-2.5 mx-2 hover:bg-white transition-colors hover:scale-110 transform duration-200 shadow-sm"
-                  aria-label="Instagram"
-                >
-                  <img src="/images/social/instagram.svg" alt="" className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://twitter.com/theencinitan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white/90 rounded-full p-2.5 mx-2 hover:bg-white transition-colors hover:scale-110 transform duration-200 shadow-sm"
-                  aria-label="Twitter"
-                >
-                  <img src="/images/social/twitter.svg" alt="" className="h-4 w-4" />
                 </a>
               </motion.div>
 

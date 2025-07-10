@@ -373,6 +373,26 @@ const RoomsPage: React.FC = () => {
     };
   }, []);
 
+  // Handle Escape key for 360 viewer modal
+  useEffect(() => {
+    const handleEscapeKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && is360ViewerOpen) {
+        setIs360ViewerOpen(false);
+      }
+    };
+
+    if (is360ViewerOpen) {
+      document.addEventListener('keydown', handleEscapeKey);
+      // Prevent body scroll when modal is open
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscapeKey);
+      document.body.style.overflow = 'unset';
+    };
+  }, [is360ViewerOpen]);
+
   const scrollToRoomsGrid = () => {
     // Add a small offset to account for any fixed headers or navigation
     const yOffset = -80; 
@@ -624,18 +644,24 @@ const RoomsPage: React.FC = () => {
 
       {/* 360 Room View - Conditionally rendered */}
       {is360ViewerOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
-          <div className="max-w-4xl w-full mx-4 relative">
-            <button 
-              onClick={() => setIs360ViewerOpen(false)}
-              className="absolute -top-10 right-0 text-white hover:text-gray-300 transition-colors"
-              aria-label="Close 360 viewer"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            <div className="bg-white p-4 rounded-sm">
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+          onClick={() => setIs360ViewerOpen(false)}
+        >
+          <div 
+            className="max-w-4xl w-full mx-4 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-white p-4 rounded-sm relative">
+              <button 
+                onClick={() => setIs360ViewerOpen(false)}
+                className="absolute top-4 right-1 text-[#31322b] hover:text-[#963D33] transition-colors z-20 bg-white rounded-full p-2 shadow-lg border border-gray-200"
+                aria-label="Close 360 viewer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
               <h3 className="text-xl font-maison-extended mb-4 text-[#31322b] text-center">Shore Thing King - 360° View</h3>
               <Room360Viewer images={room360Images} title="Shore Thing King" />
             </div>

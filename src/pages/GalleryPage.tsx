@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HeroBanner from '../components/ui/HeroBanner';
+import { Heading1, BodyLarge } from '../components/ui/Typography';
 
 const galleryImages = [
   {
@@ -126,6 +127,22 @@ const GalleryPage: React.FC = () => {
         subtitle="Instagrammable? More like unbelievable! Before you check in, check out the gorgeous views and great vibes at The Encinitan."
         image="/images/gallery/gallery-hero.jpeg"
       />
+
+      {/* Gallery Header Section */}
+      <div className="py-12 md:py-16 bg-light-tan">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center max-w-4xl mx-auto">
+            <Heading1 className="mb-6 text-blue">
+              GALLERY
+            </Heading1>
+            <div className="prose prose-lg max-w-none text-dark">
+              <BodyLarge>
+                Instagrammable? More like unbelievable! Before you check in, check out the gorgeous views and great vibes at The Encinitan.
+              </BodyLarge>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div className="py-12 lg:py-20 bg-encinitan-cream">
         <div className="container mx-auto px-4">

@@ -5,7 +5,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MapPin, Phone, Mail, CheckCircle, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Map } from '@/components/ui/Map';
 import axios from 'axios';
 
 export default function Contact() {
@@ -97,7 +96,7 @@ export default function Contact() {
                 </CardHeader>
                 <CardContent className="p-5 sm:p-6 space-y-5">
                   <div className="flex items-start space-x-3">
-                    <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <MapPin className="w-5 h-5 text-red flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold text-md text-gray-900 mb-0.5 tracking-wide">Address</h3>
                       <p className="text-gray-700 text-sm leading-snug">
@@ -108,26 +107,26 @@ export default function Contact() {
                         href="https://maps.google.com/?q=85+Encinitas+Boulevard,+Encinitas,+CA+92024" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-xs text-primary hover:underline transition-colors mt-1.5 inline-block font-medium tracking-wide"
+                        className="text-xs text-red hover:underline transition-colors mt-1.5 inline-block font-medium tracking-wide"
                       >
                         View on Map
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <Phone className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <Phone className="w-5 h-5 text-red flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold text-md text-gray-900 mb-0.5 tracking-wide">Phone</h3>
-                      <a href="tel:7609427455" className="text-gray-700 hover:text-primary transition-colors text-sm tracking-wide">
+                      <a href="tel:7609427455" className="text-gray-700 hover:text-red transition-colors text-sm tracking-wide">
                         760.942.7455
                       </a>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <Mail className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
+                    <Mail className="w-5 h-5 text-red flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold text-md text-gray-900 mb-0.5 tracking-wide">Email</h3>
-                      <a href="mailto:frontdesk@encinitan.com" className="text-gray-700 hover:text-primary transition-colors text-sm tracking-wide">
+                      <a href="mailto:frontdesk@encinitan.com" className="text-gray-700 hover:text-red transition-colors text-sm tracking-wide">
                         frontdesk@encinitan.com
                       </a>
                     </div>
@@ -137,7 +136,17 @@ export default function Contact() {
             </motion.div>
 
             <motion.div variants={fadeInUp} className="overflow-hidden rounded-lg shadow-md border border-gray-200/80">
-              <Map className="w-full h-[300px] sm:h-[350px]" />
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26937.55894886515!2d-117.31159123022464!3d33.03690400000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dc0c42a69e163f%3A0x638ba9329445e2fc!2s85%20Encinitas%20Blvd%2C%20Encinitas%2C%20CA%2092024%2C%20USA!5e0!3m2!1sen!2sus!4v1719350461619!5m2!1sen!2sus" 
+                width="100%" 
+                height="100%" 
+                style={{ border: 0, height: '300px' }}
+                allowFullScreen 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-[300px] sm:h-[350px]"
+                title="The Encinitan Hotel & Suites Map"
+              />
             </motion.div>
           </motion.div>
 
@@ -188,7 +197,7 @@ export default function Contact() {
                       required
                       aria-required="true"
                       placeholder="Your Name"
-                      className="text-sm focus:ring-primary/50 focus:border-primary placeholder:text-gray-400"
+                      className="text-sm focus:ring-red/50 focus:border-red placeholder:text-gray-400"
                     />
                   </div>
 
@@ -205,7 +214,7 @@ export default function Contact() {
                       required
                       aria-required="true"
                       placeholder="you@example.com"
-                      className="text-sm focus:ring-primary/50 focus:border-primary placeholder:text-gray-400"
+                      className="text-sm focus:ring-red/50 focus:border-red placeholder:text-gray-400"
                     />
                   </div>
                   
@@ -222,7 +231,7 @@ export default function Contact() {
                       required
                       aria-required="true"
                       placeholder="Reason for contacting"
-                      className="text-sm focus:ring-primary/50 focus:border-primary placeholder:text-gray-400"
+                      className="text-sm focus:ring-red/50 focus:border-red placeholder:text-gray-400"
                     />
                   </div>
 
@@ -237,7 +246,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Your Phone Number"
-                      className="text-sm focus:ring-primary/50 focus:border-primary placeholder:text-gray-400"
+                      className="text-sm focus:ring-red/50 focus:border-red placeholder:text-gray-400"
                     />
                   </div>
 
@@ -254,14 +263,14 @@ export default function Contact() {
                       required
                       aria-required="true"
                       placeholder="How can we help?"
-                      className="text-sm focus:ring-primary/50 focus:border-primary placeholder:text-gray-400"
+                      className="text-sm focus:ring-red/50 focus:border-red placeholder:text-gray-400"
                     />
                   </div>
                   
                   <motion.div whileTap={{ scale: 0.99 }} className="pt-1">
                     <Button 
                       type={formStatus === 'submitting' ? 'button' : 'submit'}
-                      className={`w-full py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-300 ${formStatus === 'submitting' ? 'bg-primary/60 cursor-not-allowed' : 'bg-primary text-white hover:bg-primary/90'}`}
+                      className={`w-full py-2.5 text-sm font-semibold tracking-wider uppercase transition-all duration-300 ${formStatus === 'submitting' ? 'bg-red/60 cursor-not-allowed' : 'bg-red text-light-tan hover:bg-dark'}`}
                     >
                       {formStatus === 'submitting' ? 'Sending...' : 'Send Message'}
                     </Button>

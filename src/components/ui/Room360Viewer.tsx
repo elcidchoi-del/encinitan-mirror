@@ -24,14 +24,19 @@ const Room360Viewer: React.FC<Room360ViewerProps> = ({ images, title, mode = '36
   }, [autoRotate, images.length, mode]);
 
   // Handle mouse/touch drag
-  const handleDragStart = (clientX: number) => {
+  const handleDragStart = (clientX: number, e: React.MouseEvent | React.TouchEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     setIsDragging(true);
     setStartX(clientX);
     setAutoRotate(false);
   };
 
-  const handleDragMove = (clientX: number) => {
+  const handleDragMove = (clientX: number, e: React.MouseEvent | React.TouchEvent) => {
     if (!isDragging) return;
+    
+    e.preventDefault();
+    e.stopPropagation();
     
     const deltaX = clientX - startX;
     if (Math.abs(deltaX) >= 20) {
@@ -45,7 +50,9 @@ const Room360Viewer: React.FC<Room360ViewerProps> = ({ images, title, mode = '36
     }
   };
 
-  const handleDragEnd = () => {
+  const handleDragEnd = (e: React.MouseEvent | React.TouchEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     setIsDragging(false);
   };
 
@@ -53,12 +60,12 @@ const Room360Viewer: React.FC<Room360ViewerProps> = ({ images, title, mode = '36
     <div className="relative rounded-sm overflow-hidden bg-[#31322b]/5">
       <div 
         className="aspect-[4/3] relative cursor-grab active:cursor-grabbing"
-        onMouseDown={(e) => handleDragStart(e.clientX)}
-        onMouseMove={(e) => handleDragMove(e.clientX)}
+        onMouseDown={(e) => handleDragStart(e.clientX, e)}
+        onMouseMove={(e) => handleDragMove(e.clientX, e)}
         onMouseUp={handleDragEnd}
         onMouseLeave={handleDragEnd}
-        onTouchStart={(e) => handleDragStart(e.touches[0].clientX)}
-        onTouchMove={(e) => handleDragMove(e.touches[0].clientX)}
+        onTouchStart={(e) => handleDragStart(e.touches[0].clientX, e)}
+        onTouchMove={(e) => handleDragMove(e.touches[0].clientX, e)}
         onTouchEnd={handleDragEnd}
       >
         {/* View mode indicator */}
@@ -76,13 +83,17 @@ const Room360Viewer: React.FC<Room360ViewerProps> = ({ images, title, mode = '36
           src={images[currentIndex]} 
           alt={`${title} - ${mode === '360' ? '360° view' : 'Image'} ${currentIndex + 1}`} 
           className="w-full h-full object-cover transition-opacity duration-300"
+          draggable={false}
         />
       </div>
       
       {/* Controls */}
       <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white p-4 flex justify-between items-center">
         <button
-          onClick={() => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+          }}
           className="p-2 hover:bg-white/20 rounded-full transition-colors"
           aria-label="Previous view"
         >
@@ -98,7 +109,10 @@ const Room360Viewer: React.FC<Room360ViewerProps> = ({ images, title, mode = '36
         <div className="flex items-center gap-2">
           {mode === '360' && (
             <button
-              onClick={() => setAutoRotate(!autoRotate)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setAutoRotate(!autoRotate);
+              }}
               className={`p-2 rounded-full transition-colors ${autoRotate ? 'bg-white/30' : 'hover:bg-white/20'}`}
               aria-label={autoRotate ? "Stop auto-rotate" : "Start auto-rotate"}
             >
@@ -109,7 +123,10 @@ const Room360Viewer: React.FC<Room360ViewerProps> = ({ images, title, mode = '36
           )}
           
           <button
-            onClick={() => setCurrentIndex((prev) => (prev + 1) % images.length)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setCurrentIndex((prev) => (prev + 1) % images.length);
+            }}
             className="p-2 hover:bg-white/20 rounded-full transition-colors"
             aria-label="Next view"
           >

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import HeroBanner from '../components/ui/HeroBanner';
 import Section from '../components/ui/Section';
 import Button from '../components/ui/Button';
-import { Heading1, Heading2, BodyLarge, Body } from '../components/ui/Typography';
+import { Heading1, Heading2, BodyLarge, Body, HeadingXL } from '../components/ui/Typography';
 
 const HomePage: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -108,17 +108,23 @@ const HomePage: React.FC = () => {
               />
             </div>
             <div className="md:w-1/2">
-              <Heading2 className="mb-6 text-dark">
+              <HeadingXL className="mb-6 text-dark">
                 Catch Your Wave
-              </Heading2>
-              <BodyLarge className="mb-8 text-dark">
-                From unmatched hospitality to jaw-dropping views of Moonlight Beach, The Encinitan makes your California
-                dream a reality. Whether you want to Hang 10, relax, or live like a local, you'll always feel at home when
-                you crash with us.
-              </BodyLarge>
-              <Button variant="primary" href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#">
-                BOOK NOW
-              </Button>
+              </HeadingXL>
+              <div className="prose prose-lg max-w-none text-dark">
+                <BodyLarge className="mb-8">
+                  From unmatched hospitality to jaw-dropping views of Moonlight Beach, The Encinitan makes your California
+                  dream a reality. Whether you want to Hang 10, relax, or live like a local, you'll always feel at home when
+                  you crash with us.
+                </BodyLarge>
+                <Button 
+                  variant="primary" 
+                  href="https://res.windsurfercrs.com/ibe/index.aspx?propertyID=17251&nono=1&lang=en-us#"
+                  className="bg-red text-light-tan hover:bg-dark"
+                >
+                  BOOK NOW
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -146,7 +152,11 @@ const HomePage: React.FC = () => {
               </Heading2>
               <div className="prose prose-lg max-w-none text-dark">
                 <BodyLarge className="mb-8">Catch your wave, soak up the sun, and explore all the local gems.</BodyLarge>
-                <Button variant="secondary" href="/rooms-suites">
+                <Button 
+                  variant="secondary" 
+                  href="/rooms-suites"
+                  className="bg-transparent border-2 border-red text-red hover:bg-red hover:text-light-tan"
+                >
                   ROOMS & SUITES
                 </Button>
               </div>
@@ -177,7 +187,11 @@ const HomePage: React.FC = () => {
               </Heading2>
               <div className="prose prose-lg max-w-none text-dark">
                 <BodyLarge className="mb-8">Celebrate and collaborate in style.</BodyLarge>
-                <Button variant="secondary" href="/group-accommodations">
+                <Button 
+                  variant="secondary" 
+                  href="/group-accommodations"
+                  className="bg-transparent border-2 border-red text-red hover:bg-red hover:text-light-tan"
+                >
                   GROUP ACCOMMODATIONS
                 </Button>
               </div>
@@ -212,7 +226,11 @@ const HomePage: React.FC = () => {
                   The Encinitan invites you to become one with the water. Before you check in, check out all the
                   different ways you can disconnect and reconnect.
                 </BodyLarge>
-                <Button variant="secondary" href="/neighborhood">
+                <Button 
+                  variant="secondary" 
+                  href="/neighborhood"
+                  className="bg-transparent border-2 border-red text-red hover:bg-red hover:text-light-tan"
+                >
                   NEIGHBORHOOD
                 </Button>
               </div>
@@ -332,7 +350,11 @@ const HomePage: React.FC = () => {
           </div>
           
           <div className="text-center mt-10">
-            <Button variant="secondary" href="/gallery">
+            <Button 
+              variant="secondary" 
+              href="/gallery"
+              className="bg-transparent border-2 border-red text-red hover:bg-red hover:text-light-tan"
+            >
               VIEW GALLERY
             </Button>
           </div>
