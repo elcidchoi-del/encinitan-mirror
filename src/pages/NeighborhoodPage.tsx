@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import neighborhoodData from '../data/neighborhood-data.json';
 
 interface LocationItem {
@@ -22,7 +22,7 @@ interface NeighborhoodSection {
 const neighborhoodSections = neighborhoodData as NeighborhoodSection[];
 
 const NeighborhoodPage = () => {
-  const sectionVariants = {
+  const sectionVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
       opacity: 1,
@@ -31,7 +31,7 @@ const NeighborhoodPage = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: { 
       opacity: 1, 

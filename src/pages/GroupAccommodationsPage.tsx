@@ -1,9 +1,9 @@
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import HeroBanner from '../components/ui/HeroBanner';
 import GroupRequestForm from '../components/ui/GroupRequestForm';
 
 const GroupAccommodationsPage: React.FC = () => {
-  const fadeInUp = {
+  const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 60 },
     visible: { 
       opacity: 1, 
@@ -12,7 +12,7 @@ const GroupAccommodationsPage: React.FC = () => {
     }
   };
 
-  const staggerChildren = {
+  const staggerChildren: Variants = {
     visible: {
       transition: {
         staggerChildren: 0.2
