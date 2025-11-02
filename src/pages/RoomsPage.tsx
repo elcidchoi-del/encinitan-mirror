@@ -463,8 +463,17 @@ const RoomsPage: React.FC = () => {
             playsInline
             className="absolute inset-0 w-full h-full object-cover scale-110"
             poster="/images/rooms-hero.jpeg"
+            onError={(e) => {
+              // Hide video and show fallback image if video fails to load
+              const video = e.currentTarget;
+              video.style.display = 'none';
+              const fallback = video.nextElementSibling as HTMLElement;
+              if (fallback) {
+                fallback.style.display = 'block';
+              }
+            }}
           >
-            <source src="/videos/rooms-hero.mp4" type="video/mp4" />
+            <source src="/videos/hotel-aerial-comp.mp4" type="video/mp4" />
           </video>
           {/* Fallback image */}
           <div 
